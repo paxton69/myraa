@@ -126,7 +126,7 @@
     syncState(false);
   });
 
-  toggle?.addEventListener('click', () => {
+  function togglePlayback() {
     if (finished) { pausedByUser = false; startSequence(); return; }
     if (pausedByUser || audio.paused) {
       pausedByUser = false;
@@ -137,13 +137,18 @@
     pausedByUser = true;
     waiting = false;
     audio.pause();
-    toggle.textContent = 'Resume intro';
+    if (toggle) toggle.textContent = 'Resume intro';
     status.textContent = 'Introduction paused';
-  });
+  }
+
+  toggle?.addEventListener('click', togglePlayback);
+  window.addEventListener('myraa:voice-toggle', togglePlayback);
 
   for (const eventName of ['click', 'keydown']) {
     document.addEventListener(eventName, (event) => {
-      if (event.target === toggle || !waiting || finished || pausedByUser) return;
+      const target = event.target;
+      if (target === toggle || (target && target.closest && target.closest('[data-voice-control]'))) return;
+      if (!waiting || finished || pausedByUser) return;
       clearTimeout(handoffTimer);
       void playCurrent();
     });

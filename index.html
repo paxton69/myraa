@@ -8,7 +8,7 @@
     <meta name="description"
         content="MYRAA Android standalone preview v2.21.19 (prerelease) opens without PC pairing. Public cloud text chat is available in beta. Voice, vision and Studio are not yet enabled.">
     <meta name="theme-color" content="#070c14">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://myraa.si/">
     <meta property="og:type" content="website">
@@ -21,11 +21,14 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <script src="intro.js"></script>
+    <script src="themes.js"></script>
     <script src="app.js" defer></script>
     <script src="voice-intro.js" defer></script>
+    <script src="showcase.js" defer></script>
 </head>
 
 <body class="home cinematic">
+    <div class="aurora-bg" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
@@ -43,8 +46,60 @@
                 aria-hidden="true"></span><span>MYRAA</span></a>
         <nav class="nav" aria-label="Primary">
             <div class="nav-links">
-                <a href="#models">Minds</a><a href="#features">Capabilities</a><a href="#privacy">Privacy</a><a
-                    href="#faq">FAQ</a><a href="privacy.html">Legal</a>
+                <a href="#models">Minds</a><a href="#showcase">Showcase</a><a href="#standalone">Phone</a><a
+                    href="#everyone">Everyone</a><a href="#features">Capabilities</a><a href="#privacy">Privacy</a><a
+                    href="#faq">FAQ</a>
+            </div>
+            <div class="a11y-slot" data-a11y-mount>
+                <div class="a11y-pill" role="group" aria-label="Theme and accessibility controls">
+                    <div class="theme-picker">
+                        <button class="pill-btn pill-theme" id="theme-btn" type="button" aria-haspopup="menu"
+                            aria-expanded="false" aria-controls="theme-menu" aria-label="Theme: Holo Mint. Change theme">
+                            <span class="th-swatch" data-swatch="holo-mint" aria-hidden="true"></span>
+                            <span class="a11y-theme-name">Mint</span>
+                            <span class="pill-caret" aria-hidden="true">▾</span>
+                        </button>
+                        <div class="theme-menu" id="theme-menu" role="menu" aria-label="Choose theme" hidden>
+                            <button class="theme-opt is-active" type="button" role="menuitemradio"
+                                data-set-theme="holo-mint" aria-checked="true">
+                                <span class="th-swatch" data-swatch="holo-mint" aria-hidden="true"></span>
+                                <span class="th-opt-copy"><strong>Holo Mint</strong><small>Flagship aurora glass</small></span>
+                                <span class="th-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button class="theme-opt" type="button" role="menuitemradio" data-set-theme="cyber-rose"
+                                aria-checked="false">
+                                <span class="th-swatch" data-swatch="cyber-rose" aria-hidden="true"></span>
+                                <span class="th-opt-copy"><strong>Cyber Rose</strong><small>Pink, violet &amp; cyan neon</small></span>
+                                <span class="th-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button class="theme-opt" type="button" role="menuitemradio" data-set-theme="solar-sunset"
+                                aria-checked="false">
+                                <span class="th-swatch" data-swatch="solar-sunset" aria-hidden="true"></span>
+                                <span class="th-opt-copy"><strong>Solar Sunset</strong><small>Warm amber &amp; coral glass</small></span>
+                                <span class="th-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button class="theme-opt" type="button" role="menuitemradio" data-set-theme="neon-sky"
+                                aria-checked="false">
+                                <span class="th-swatch" data-swatch="neon-sky" aria-hidden="true"></span>
+                                <span class="th-opt-copy"><strong>Neon Sky</strong><small>Electric blue &amp; teal</small></span>
+                                <span class="th-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button class="theme-opt" type="button" role="menuitemradio" data-set-theme="clean-light"
+                                aria-checked="false">
+                                <span class="th-swatch" data-swatch="clean-light" aria-hidden="true"></span>
+                                <span class="th-opt-copy"><strong>Clean Light</strong><small>High-contrast daylight mode</small></span>
+                                <span class="th-check" aria-hidden="true">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="pill-btn" id="size-btn" type="button" aria-pressed="false"
+                        aria-label="Text size: Normal (switch to larger)">A</button>
+                    <button class="pill-btn" id="lang-btn" type="button" aria-pressed="false"
+                        aria-label="Copy language: English (switch to Hinglish)">EN</button>
+                    <button class="pill-btn" id="motion-btn" type="button" aria-pressed="false"
+                        aria-label="Motion: 60fps (switch to Calm)">60fps</button>
+                </div>
+                <span class="visually-hidden" id="a11y-status" role="status" aria-live="polite"></span>
             </div>
             <a class="button sm nav-cta" href="#download">Download</a>
         </nav>
@@ -56,15 +111,16 @@
  <div class="hero-grid-floor" aria-hidden="true"></div>
  <div class="hero-inner">
   <div class="hero-copy">
-   <p class="kicker"><span class="dot" aria-hidden="true"></span>Android beta <span id="hero-release-version"></span></p>
-   <h1 id="hero-title"><span class="w">Meet</span> <span class="w">MYRAA.</span><br><em>Talk it through. Show me.</em></h1>
-   <p class="intro">Download the standalone Android prerelease preview. No PC or QR pairing required for fresh installs. Cloud text chat is available in beta, subject to provider capacity. Voice and media are not enabled yet.</p>
+   <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.kicker">Android beta </span><span id="hero-release-version"></span></p>
+   <h1 id="hero-title"><span class="w" data-i18n="hero.title1">Meet</span> <span class="w" data-i18n="hero.title2">MYRAA.</span><br><em data-i18n="hero.tagline">Talk it through. Show me.</em></h1>
+   <p class="intro" data-i18n="hero.intro">Download the standalone Android prerelease preview. No PC or QR pairing required for fresh installs. Cloud text chat is available in beta, subject to provider capacity. Voice and media are not enabled yet.</p>
    <div class="hero-actions">
-    <a class="button lg" href="#download"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download APK</a>
-    <a class="button subtle lg" href="#models">Explore Minds</a>
+    <a class="button lg" href="#download"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-i18n="hero.cta.download">Download APK</span></a>
+    <a class="button subtle lg" href="#models" data-i18n="hero.cta.explore">Explore Minds</a>
    </div>
   </div>
   <div class="orb-stage" aria-hidden="true">
+   <div class="orb-conic-ring"></div>
    <div class="orb-reticle r1"></div>
    <div class="orb-reticle r2"></div>
    <div class="orb-reticle r3"></div>
@@ -101,31 +157,30 @@
  </section>
 
             <div class="flow-strip" aria-label="Workflow">
-                <div class="flow-node"><b>01</b><span>Install APK</span></div>
+                <div class="flow-node"><b>01</b><span data-i18n="flow.1">Install APK</span></div>
                 <i class="flow-beam" aria-hidden="true"></i>
-                <div class="flow-node"><b>02</b><span>Open MYRAA</span></div>
+                <div class="flow-node"><b>02</b><span data-i18n="flow.2">Open MYRAA</span></div>
                 <i class="flow-beam" aria-hidden="true"></i>
-                <div class="flow-node"><b>03</b><span>Explore the preview</span></div>
+                <div class="flow-node"><b>03</b><span data-i18n="flow.3">Explore the preview</span></div>
             </div>
         </section>
 
 <section id="models" class="section" aria-labelledby="models-title">
  <div class="section-head">
-  
-  <h2 id="models-title">One thread. Three minds.</h2>
-  <p>Public cloud text chat is live in beta. Deep &amp; Private are coming soon.</p>
+  <h2 id="models-title" data-i18n="models.title">One thread. Three minds.</h2>
+  <p data-i18n="models.sub">Public cloud text chat is live in beta. Deep &amp; Private are coming soon.</p>
  </div>
  <div class="grid models">
   <article class="card model tier-fast h-tilt">
    <div class="model-top"><span class="glyph tier-fast" aria-hidden="true"></span><span class="badge ok"><b class="bd"></b>Text beta</span></div>
    <h3>MYRAA Fast</h3>
-   <p>For everyday questions, reminders and Hinglish conversations.</p>
+   <p data-i18n="models.fast.desc">For everyday questions, reminders and Hinglish conversations.</p>
    <p class="model-note"><span class="quiet">Try asking</span>&ldquo;Kal ke liye 3-step study plan bana do.&rdquo;</p>
   </article>
   <article class="card model tier-deep h-tilt">
    <div class="model-top"><span class="glyph tier-deep" aria-hidden="true"></span><span class="badge soon">Coming soon</span></div>
    <h3>MYRAA Deep</h3>
-   <p>Plan a project or research a question with sources.</p>
+   <p data-i18n="models.deep.desc">Plan a project or research a question with sources.</p>
    <form id="waitlist" class="waitlist" novalidate aria-describedby="waitlist-note">
     <label for="wl-email">Early access for Deep &amp; Windows</label>
     <div class="wl-row">
@@ -140,16 +195,165 @@
   <article class="card model tier-private h-tilt">
    <div class="model-top"><span class="glyph tier-private" aria-hidden="true"></span><span class="badge soon">Coming soon</span><span class="badge adult">18+</span></div>
    <h3>MYRAA Private</h3>
-   <p>A separate space for adult conversations, with age confirmation.</p>
+   <p data-i18n="models.private.desc">A separate space for adult conversations, with age confirmation.</p>
+  </article>
+ </div>
+</section>
+
+<section id="showcase" class="section" aria-labelledby="showcase-title">
+ <div class="section-head">
+  <p class="kicker"><span class="dot" aria-hidden="true"></span>Interactive preview</p>
+  <h2 id="showcase-title" data-i18n="showcase.title">Try it right here, offline.</h2>
+  <p data-i18n="showcase.sub">Explore live mood waveforms and a safe local browser sandbox. Nothing you type leaves this device.</p>
+ </div>
+ <div class="grid showcase-grid">
+  <article class="card showcase-card mood-card h-tilt">
+   <div class="showcase-head">
+    <div>
+     <h3 data-i18n="showcase.voice.title">Voice &amp; Mood Visualizer</h3>
+     <p id="mood-status" class="quiet small" role="status">Calm · Slow, steady wave for quiet planning</p>
+    </div>
+    <span class="badge match">60fps canvas</span>
+   </div>
+   <div class="mood-stage">
+    <canvas id="mood-canvas" class="mood-canvas" aria-hidden="true"></canvas>
+   </div>
+   <p id="mood-quote" class="mood-quote">“Take a breath — let’s break your day into 3 easy steps.”</p>
+   <div class="mood-controls" role="group" aria-label="Voice mood presets">
+    <button type="button" class="chip-btn is-on" data-mood="calm" aria-pressed="true">Calm</button>
+    <button type="button" class="chip-btn" data-mood="focused" aria-pressed="false">Focused</button>
+    <button type="button" class="chip-btn" data-mood="cheerful" aria-pressed="false">Cheerful</button>
+    <button type="button" class="chip-btn" data-mood="friendly" aria-pressed="false">Friendly</button>
+    <button type="button" class="chip-btn" data-mood="night" aria-pressed="false">Night</button>
+   </div>
+   <div class="mood-actions">
+    <button type="button" class="button sm" id="mood-play" data-voice-control>Play welcome WAV</button>
+    <p class="quiet small" data-i18n="showcase.voice.note">Visual preview of mood tones · Public cloud voice (Sarvam) is disabled in v2.21.19 beta. Audio button plays the local Jarvis welcome WAV.</p>
+   </div>
+  </article>
+
+  <article class="card showcase-card sandbox-card h-tilt">
+   <div class="showcase-head">
+    <div>
+     <h3 data-i18n="showcase.sandbox.title">Mini Offline Sandbox</h3>
+     <p class="quiet small" data-i18n="showcase.sandbox.sub">Try real local commands — time, date, math, Hinglish greeting, theme switch, or a study tip.</p>
+    </div>
+    <span class="badge ok" data-i18n="showcase.sandbox.badge">Preview · runs locally in your browser</span>
+   </div>
+   <div id="sandbox-log" class="sandbox-log" role="log" aria-live="polite" aria-label="Offline sandbox transcript"></div>
+   <div class="sandbox-chips" role="group" aria-label="Quick offline commands">
+    <button type="button" class="chip-btn" data-sandbox-cmd="time">time</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="date">date</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="24 * 7 + 12">24 * 7 + 12</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="18% of 500">18% of 500</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="namaste">namaste</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="theme cyber rose">theme cyber rose</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="tip">tip</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="coin">coin</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="dice">dice</button>
+    <button type="button" class="chip-btn" data-sandbox-cmd="help">help</button>
+   </div>
+   <form id="sandbox-form" class="sandbox-form" autocomplete="off">
+    <label for="sandbox-input" class="visually-hidden">Type a local preview command</label>
+    <input id="sandbox-input" name="command" type="text" maxlength="120" placeholder="Try: 18% of 500, theme sunset, namaste…">
+    <button class="button sm" type="submit">Run</button>
+    <button class="button subtle sm" id="sandbox-clear" type="button">Clear</button>
+   </form>
+  </article>
+ </div>
+</section>
+
+<section id="standalone" class="section" aria-labelledby="standalone-title">
+ <div class="section-head">
+  <p class="kicker"><span class="dot" aria-hidden="true"></span>Standalone phone edition</p>
+  <h2 id="standalone-title" data-i18n="standalone.title">Built for your phone — PC optional.</h2>
+  <p data-i18n="standalone.sub">Open MYRAA directly on Android with zero PC or QR pairing needed on fresh installs.</p>
+ </div>
+ <div class="card standalone-panel h-tilt">
+  <div class="standalone-top">
+   <div class="standalone-lead">
+    <p class="standalone-badges">
+     <span class="badge ok"><b class="bd"></b>PC-off ready</span>
+     <span class="badge match">5 themes</span>
+     <span class="badge match">3D Memory Galaxy</span>
+     <span class="badge match">Drawing Board</span>
+     <span class="badge match">MIT open-source stack</span>
+     <span class="badge soon">BYOK option</span>
+    </p>
+    <h3>One pocket workspace, honest about what runs where.</h3>
+    <p>Explore the 3D Knowledge/Memory Galaxy, sketch on the Drawing Board, switch across 5 themes, and use free local Android voice and device actions where supported — while keeping cloud beta features clearly opt-in.</p>
+   </div>
+   <div class="standalone-action">
+    <a class="button lg" href="#download" data-i18n="standalone.cta">Get verified APK</a>
+    <p class="quiet small">Download stays pinned to the SHA-256 manifest in <code>releases.json</code>.</p>
+   </div>
+  </div>
+  <div class="standalone-tiers">
+   <div class="tier-box">
+    <h4>On your phone · Local</h4>
+    <ul>
+     <li>Opens standalone without a PC or QR scan</li>
+     <li>5 visual themes, Drawing Board &amp; 3D Memory Galaxy</li>
+     <li>Free offline Android voice &amp; device actions where OS supports</li>
+     <li>MIT open-source client stack</li>
+    </ul>
+   </div>
+   <div class="tier-box">
+    <h4>Public cloud beta · Opt-in</h4>
+    <ul>
+     <li>Cloud text chat &amp; saved memories scoped to your install ID</li>
+     <li>Limited provider capacity; consent required before sending text</li>
+     <li>Public cloud neural voice (Sarvam) &amp; media Studio disabled in v2.21.19</li>
+     <li>Physical Android validation still pending</li>
+    </ul>
+   </div>
+   <div class="tier-box">
+    <h4>Your own key · BYOK</h4>
+    <ul>
+     <li>Optional path on supported builds for your own API key</li>
+     <li>Direct control over provider choice and usage limits</li>
+     <li>No owner-dashboard view of chat content</li>
+     <li>Clear boundaries — zero quota-bypass promises</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="everyone" class="section" aria-labelledby="everyone-title">
+ <div class="section-head">
+  <p class="kicker"><span class="dot" aria-hidden="true"></span>All-ages design</p>
+  <h2 id="everyone-title" data-i18n="everyone.title">Made for everyone.</h2>
+  <p data-i18n="everyone.sub">Friendly for kids and students, expressive for creators, practical for adults, and effortlessly readable for elders.</p>
+ </div>
+ <div class="grid everyone-grid">
+  <article class="card age-card h-tilt">
+   <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg></span>
+   <h3 data-i18n="everyone.kids.title">Students &amp; Kids</h3>
+   <p data-i18n="everyone.kids.desc">Bite-size study plans, Hinglish explanations, Drawing Board doodles, 3D Memory Galaxy exploration, and playful themes.</p>
+  </article>
+  <article class="card age-card h-tilt">
+   <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/></svg></span>
+   <h3 data-i18n="everyone.creators.title">Creators &amp; Builders</h3>
+   <p data-i18n="everyone.creators.desc">Sketch ideas quickly, switch between neon and sunset glass themes, build on the MIT open-source stack, and opt into BYOK.</p>
+  </article>
+  <article class="card age-card h-tilt">
+   <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+   <h3 data-i18n="everyone.daily.title">Daily Productivity</h3>
+   <p data-i18n="everyone.daily.desc">Use your phone with PC off for quick local math, notes, cloud text beta questions, and clear opt-in privacy controls.</p>
+  </article>
+  <article class="card age-card h-tilt">
+   <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>
+   <h3 data-i18n="everyone.elders.title">Elders &amp; Accessibility</h3>
+   <p data-i18n="everyone.elders.desc">One-tap Clean Light sunlight mode, A+ larger text, Calm motion, >=44px touch targets, keyboard navigation, and English / Hinglish toggle.</p>
   </article>
  </div>
 </section>
 
         <section id="features" class="section" aria-labelledby="features-title">
             <div class="section-head">
-                
-                <h2 id="features-title">Built for real action.</h2>
-                <p>The standalone Android preview is separate from the paired-PC experience. Public text chat and cloud memory are available in beta. Voice, vision, Studio, Smart Home and PC actions are not enabled yet.</p>
+                <h2 id="features-title" data-i18n="features.title">Built for real action.</h2>
+                <p data-i18n="features.sub">The standalone Android preview is separate from the paired-PC experience. Public text chat and cloud memory are available in beta. Voice, vision, Studio, Smart Home and PC actions are not enabled yet.</p>
             </div>
             <div class="grid bento">
                 <article class="card feature b-vision h-tilt">
@@ -242,11 +446,6 @@
    <h3>Windows PC Agent</h3>
    <p>Safe visual desktop automation paired securely over QR from Android.</p>
   </article>
-
-
-
-
-
  </div>
 
  <div class="extras-bar" aria-label="Built-in utilities">
@@ -260,9 +459,8 @@
 
 <section id="privacy" class="section trust" aria-labelledby="trust-title">
  <div class="section-head">
-  
-  <h2 id="trust-title">What stays private?</h2>
-  <p>Your conversations stay out of the owner dashboard.</p>
+  <h2 id="trust-title" data-i18n="privacy.title">What stays private?</h2>
+  <p data-i18n="privacy.sub">Your conversations stay out of the owner dashboard.</p>
  </div>
  <ul class="grid promises">
   <li class="card promise"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Zero chat telemetry</h3><p>Public cloud chat processes conversation context through cloud services with consent; chat content is not displayed in the owner dashboard.</p></div></li>
@@ -273,9 +471,8 @@
 
 <section id="download" class="section downloads" aria-labelledby="download-title">
  <div class="section-head">
-  
-  <h2 id="download-title">Get MYRAA</h2>
-  <p>Android prerelease cloud beta available now &mdash; desktop &amp; iOS coming soon.</p>
+  <h2 id="download-title" data-i18n="download.title">Get MYRAA</h2>
+  <p data-i18n="download.sub">Android prerelease cloud beta available now &mdash; desktop &amp; iOS coming soon.</p>
  </div>
  <div class="grid">
   <article class="card platform" data-os="android">
@@ -301,13 +498,12 @@
 
 <section id="faq" class="section faq-sec" aria-labelledby="faq-title">
  <div class="section-head">
-  
-  <h2 id="faq-title">Quick answers.</h2>
+  <h2 id="faq-title" data-i18n="faq.title">Quick answers.</h2>
  </div>
  <div class="faq">
   <details class="card qa"><summary>Which minds are live right now?</summary><p>MYRAA Fast is available on the paired-PC path. Standalone cloud text chat is available in v2.21.19 prerelease beta, subject to provider capacity. Deep and Private are coming soon.</p></details>
   <details class="card qa"><summary>How does hand-gesture PC control work?</summary><p>MYRAA Air tracks hand landmarks locally via camera for pinch click, V-pose scroll, volume swipe &amp; Air Draw.</p></details>
-  <details class="card qa"><summary>Do I need internet?</summary><p>Online replies and voice need a connection. Pairing lets your phone use your PC when it is reachable.</p></details>
+  <details class="card qa"><summary>Do I need internet?</summary><p>Online replies and cloud voice need a connection. The standalone Android app shell, 5 themes, Drawing Board, 3D Memory Galaxy, and OS-supported offline voice/device actions work without a PC. Pairing lets your phone use your PC when it is reachable.</p></details>
   <details class="card qa"><summary>How are APK updates verified?</summary><p>Each official APK has a published SHA-256 checksum. Open “Verify download” to compare it with your file.</p></details>
  </div>
 </section>

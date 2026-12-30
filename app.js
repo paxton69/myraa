@@ -142,6 +142,19 @@ fetch('releases.json', { cache: 'no-store' })
 const mm = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
 const reduceMQ = mm('(prefers-reduced-motion: reduce)');
 const fineMQ = mm('(hover: hover) and (pointer: fine)');
+const isCalm = () => (window.MYRAA_THEME ? window.MYRAA_THEME.isCalm() : reduceMQ.matches);
+
+function readRgbTriplet(varName, fallback) {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+  const parts = raw.split(/\s+/).map(Number);
+  if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+    return parts.map((n) => Math.max(0, Math.min(255, Math.round(n))));
+  }
+  return fallback;
+}
+function isLightTheme() {
+  return document.documentElement.dataset.theme === 'clean-light';
+}
 
 /* ---------- MYRAA Air gesture mode cycle ---------- */
 (() => {
@@ -154,30 +167,35 @@ const fineMQ = mm('(hover: hover) and (pointer: fine)');
   let stoppedByUser = false;
   const activate = (n) => {
     idx = (n + pills.length) % pills.length;
-    pills.forEach((p, i) => p.classList.toggle('is-on', i === idx));
+    pills.forEach((p, i) => {
+      const on = i === idx;
+      p.classList.toggle('is-on', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
   };
   const stop = () => {
     if (timer) { clearInterval(timer); timer = 0; }
   };
   const start = () => {
-    if (timer || stoppedByUser || reduceMQ.matches) return;
+    if (timer || stoppedByUser || isCalm()) return;
     timer = setInterval(() => {
-      if (!document.hidden) activate(idx + 1);
+      if (!document.hidden && !isCalm()) activate(idx + 1);
     }, 2400);
   };
-  pills.forEach((p, i) =>
+  const sync = () => {
+    if (isCalm()) stop();
+    else start();
+  };
+  pills.forEach((p, i) => {
+    p.setAttribute('aria-pressed', String(i === 0));
     p.addEventListener('click', () => {
       stoppedByUser = true;
       stop();
       activate(i);
-    }),
-  );
-  if (reduceMQ.addEventListener) {
-    reduceMQ.addEventListener('change', () => {
-      if (reduceMQ.matches) stop();
-      else start();
     });
-  }
+  });
+  window.addEventListener('myraa:prefs', sync);
+  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', sync);
   start();
 })();
 
@@ -220,7 +238,7 @@ const Tick = (() => {
   if (dev) dev.after(b);
 })();
 
-/* ---------- Hero starfield + HUD arcs ---------- */
+/* ---------- Hero starfield + theme-aware constellation ---------- */
 (() => {
   const canvas = document.getElementById('starfield');
   if (!canvas || !canvas.getContext) return;
@@ -238,21 +256,37 @@ const Tick = (() => {
     t0 = performance.now(),
     cx = 0,
     cy = 0,
-    wide = true;
+    wide = true,
+    light = false,
+    palette = ['255,255,255', '62,230,196', '124,219,255', '139,140,255'],
+    dustRgb = '255,255,255';
   const rand = (a, b) => a + Math.random() * (b - a);
-  const palette = ['255,255,255', '190,250,238', '200,201,255', '180,230,255'];
+
+  function refreshPalette() {
+    light = isLightTheme();
+    const a = readRgbTriplet('--h-mint-rgb', [62, 230, 196]);
+    const b = readRgbTriplet('--h-cyan-rgb', [124, 219, 255]);
+    const c = readRgbTriplet('--h-iris-rgb', [139, 140, 255]);
+    dustRgb = light ? '12,23,38' : '255,255,255';
+    palette = light
+      ? [a.join(','), b.join(','), c.join(','), '100,116,139']
+      : ['255,255,255', a.join(','), b.join(','), c.join(',')];
+    for (let i = 0; i < stars.length; i++) {
+      stars[i].c = palette[i % palette.length];
+    }
+  }
   function build() {
-    const n = Math.min(360, Math.round((w * h) / 2800));
+    const n = Math.min(340, Math.round((w * h) / 2900));
     stars = [];
     dust = [];
     for (let i = 0; i < n; i++) {
       const arm = i % 3;
       const r = Math.pow(Math.random(), 0.72);
       const spread = rand(-0.35, 0.35) * (1 - r * 0.5);
-      stars.push({ r, a: arm * ((2 * Math.PI) / 3) + r * 4.2 + spread, s: rand(0.5, 1.5), c: palette[i % palette.length], tw: rand(0, 6.28), tws: rand(0.6, 1.8), base: rand(0.35, 0.9) });
+      stars.push({ r, a: arm * ((2 * Math.PI) / 3) + r * 4.2 + spread, s: rand(0.7, 1.7), c: palette[i % palette.length], tw: rand(0, 6.28), tws: rand(0.6, 1.8), base: rand(0.35, 0.9) });
     }
-    for (let i = 0; i < Math.round(n * 0.4); i++) {
-      dust.push({ x: Math.random(), y: Math.random(), s: rand(0.4, 1.1), tw: rand(0, 6.28), tws: rand(0.3, 1.2), base: rand(0.15, 0.55) });
+    for (let i = 0; i < Math.round(n * 0.38); i++) {
+      dust.push({ x: Math.random(), y: Math.random(), s: rand(0.5, 1.2), tw: rand(0, 6.28), tws: rand(0.3, 1.2), base: rand(0.14, 0.48) });
     }
   }
   function measure() {
@@ -279,12 +313,13 @@ const Tick = (() => {
     draw(performance.now());
   }
   function draw(now) {
-    const still = reduceMQ.matches;
+    const still = isCalm();
     const t = still ? 3 : (now - t0) / 1000;
+    const lightMul = light ? 0.34 : 1;
     ctx.clearRect(0, 0, w, h);
     for (const d of dust) {
-      const a = d.base * (0.6 + 0.4 * Math.sin(d.tw + t * d.tws));
-      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+      const a = d.base * lightMul * (0.6 + 0.4 * Math.sin(d.tw + t * d.tws));
+      ctx.fillStyle = 'rgba(' + dustRgb + ',' + a.toFixed(3) + ')';
       ctx.fillRect(d.x * w, d.y * h, d.s, d.s);
     }
     const R = Math.max(w, h) * (wide ? 0.55 : 0.72);
@@ -294,7 +329,7 @@ const Tick = (() => {
       const x = cx + Math.cos(ang) * s.r * R;
       const y = cy + Math.sin(ang) * s.r * R * 0.42;
       if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue;
-      const a = s.base * (0.65 + 0.35 * Math.sin(s.tw + t * s.tws));
+      const a = s.base * (light ? 0.48 : 1) * (0.65 + 0.35 * Math.sin(s.tw + t * s.tws));
       ctx.fillStyle = 'rgba(' + s.c + ',' + a.toFixed(3) + ')';
       ctx.fillRect(x, y, s.s, s.s);
     }
@@ -306,20 +341,23 @@ const Tick = (() => {
     }
   }
   const run = () => {
-    if (visible && !document.hidden && !reduceMQ.matches) Tick.add(loop);
+    if (visible && !document.hidden && !isCalm()) Tick.add(loop);
     else Tick.del(loop);
   };
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
   document.addEventListener('visibilitychange', run);
+  window.addEventListener('myraa:theme', () => { refreshPalette(); draw(performance.now()); });
+  window.addEventListener('myraa:prefs', () => { run(); draw(performance.now()); });
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(canvas);
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', () => { run(); draw(performance.now()); });
   window.addEventListener('load', measure, { once: true });
+  refreshPalette();
   resize();
   run();
 })();
 
-/* ---------- WebGL holographic sphere ---------- */
+/* ---------- WebGL holographic sphere (theme-reactive) ---------- */
 (() => {
   const cv = document.getElementById('orb-gl');
   const orb = document.getElementById('orb');
@@ -334,12 +372,12 @@ const Tick = (() => {
   }
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision mediump float;
-uniform vec2 uRes;uniform float uTime;uniform float uEnergy;
+uniform vec2 uRes;uniform float uTime;uniform float uEnergy;uniform float uLight;
+uniform vec3 uColA;uniform vec3 uColB;uniform vec3 uColC;uniform vec3 uColD;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-vec3 holo(float t){vec3 a=vec3(.243,.902,.769),b=vec3(.486,.859,1.),c=vec3(.545,.549,1.),d=vec3(.706,.549,1.);
- t=fract(t)*3.;return t<1.?mix(a,b,t):t<2.?mix(b,c,t-1.):mix(c,d,t-2.);}
+vec3 holo(float t){t=fract(t)*3.;return t<1.?mix(uColA,uColB,t):t<2.?mix(uColB,uColC,t-1.):mix(uColC,uColD,t-2.);}
 void main(){
  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y)*2.78;
  float r=length(uv);if(r>1.38){gl_FragColor=vec4(0.);return;}
@@ -348,15 +386,15 @@ void main(){
  float flow=noise(n.xy*1.5+uTime*.08)+.5*noise(n.yx*3.-uTime*.13);
  float bands=.5+.5*sin((flow*3.+z*6.-uTime*.6)*3.14159);
  float lit=.55+.45*max(0.,dot(n,normalize(vec3(-.35,.45,.8))));
- vec3 col=holo(flow*.32+fres*.7+uv.y*.12+uTime*.03)*(.22+.78*z)*lit;
- col=mix(col,holo(flow+.35+uTime*.05),bands*.16*z);
- col+=holo(fres+uTime*.05)*fres*1.3;
- col+=pow(max(0.,dot(n,normalize(vec3(-.4,.5,.75)))),24.)*.9;
- col+=vec3(.6,1.,.95)*pow(z,6.)*.22;
+ vec3 col=holo(flow*.32+fres*.7+uv.y*.12+uTime*.03)*(.24+.76*z)*lit;
+ col=mix(col,holo(flow+.35+uTime*.05),bands*.18*z);
+ col+=holo(fres+uTime*.05)*fres*mix(1.25,.85,uLight);
+ col+=pow(max(0.,dot(n,normalize(vec3(-.4,.5,.75)))),24.)*mix(.9,.65,uLight);
+ col+=mix(vec3(.6,1.,.95),vec3(1.,1.,1.),uLight)*pow(z,6.)*.22;
  col*=(.975+.025*sin(gl_FragCoord.y*1.2+uTime*3.))*(1.+uEnergy*.35*sin(uTime*6.+r*10.));
  float a=smoothstep(1.01,.985,r);float hl=smoothstep(1.38,1.,r)*(1.-a);hl*=hl;
- vec3 hc=holo(atan(uv.y,uv.x)*.159+uTime*.04)*hl*(.45+.4*uEnergy);
- gl_FragColor=vec4(col*a+hc,a+hl*.35);
+ vec3 hc=holo(atan(uv.y,uv.x)*.159+uTime*.04)*hl*mix(.45+.4*uEnergy,.22+.2*uEnergy,uLight);
+ gl_FragColor=vec4(col*a+hc,a+hl*mix(.35,.22,uLight));
 }`;
   const sh = (type, src) => {
     const s = gl.createShader(type);
@@ -382,7 +420,26 @@ void main(){
   const uRes = gl.getUniformLocation(pr, 'uRes');
   const uTime = gl.getUniformLocation(pr, 'uTime');
   const uEnergy = gl.getUniformLocation(pr, 'uEnergy');
+  const uLight = gl.getUniformLocation(pr, 'uLight');
+  const uColA = gl.getUniformLocation(pr, 'uColA');
+  const uColB = gl.getUniformLocation(pr, 'uColB');
+  const uColC = gl.getUniformLocation(pr, 'uColC');
+  const uColD = gl.getUniformLocation(pr, 'uColD');
   gl.clearColor(0, 0, 0, 0);
+
+  function syncThemeColors() {
+    const norm = (arr) => arr.map((v) => v / 255);
+    const a = norm(readRgbTriplet('--h-mint-rgb', [62, 230, 196]));
+    const b = norm(readRgbTriplet('--h-cyan-rgb', [124, 219, 255]));
+    const c = norm(readRgbTriplet('--h-iris-rgb', [139, 140, 255]));
+    const d = norm(readRgbTriplet('--h-violet-rgb', [180, 140, 255]));
+    gl.uniform3f(uColA, a[0], a[1], a[2]);
+    gl.uniform3f(uColB, b[0], b[1], b[2]);
+    gl.uniform3f(uColC, c[0], c[1], c[2]);
+    gl.uniform3f(uColD, d[0], d[1], d[2]);
+    gl.uniform1f(uLight, isLightTheme() ? 1 : 0);
+  }
+
   let visible = true, energy = 0, target = 0, ready = false, dead = false, last = 0;
   const t0 = performance.now();
   function size() {
@@ -394,7 +451,7 @@ void main(){
   }
   function frame(now) {
     if (dead) return;
-    const t = reduceMQ.matches ? 3 : ((now - t0) / 1000) % 1000;
+    const t = isCalm() ? 3 : ((now - t0) / 1000) % 1000;
     energy += (target - energy) * 0.06;
     gl.uniform1f(uTime, t);
     gl.uniform1f(uEnergy, energy);
@@ -403,10 +460,12 @@ void main(){
     if (!ready) { ready = true; orb.classList.add('gl-on'); }
   }
   function loop(now) { if (now - last >= 16) { last = now; frame(now); } }
-  const run = () => { if (!dead && visible && !document.hidden && !reduceMQ.matches) Tick.add(loop); else Tick.del(loop); };
+  const run = () => { if (!dead && visible && !document.hidden && !isCalm()) Tick.add(loop); else Tick.del(loop); };
   cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; Tick.del(loop); orb.classList.remove('gl-on'); cv.remove(); });
-  if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (reduceMQ.matches) frame(performance.now()); }).observe(orb);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { size(); if (isCalm()) frame(performance.now()); }).observe(orb);
   document.addEventListener('visibilitychange', run);
+  window.addEventListener('myraa:theme', () => { syncThemeColors(); frame(performance.now()); });
+  window.addEventListener('myraa:prefs', () => { run(); frame(performance.now()); });
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(orb);
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', () => { run(); frame(performance.now()); });
   let voiceBoost = 0;
@@ -421,6 +480,7 @@ void main(){
     voiceBoost = e.detail && e.detail.playing ? (e.detail.phase === 'myraa' ? 1 : 0.78) : 0;
     target = voiceBoost;
   });
+  syncThemeColors();
   size();
   frame(performance.now());
   run();
@@ -428,20 +488,29 @@ void main(){
 
 /* ---------- Parallax + Holo Tilt + Scroll Reveal + Progress ---------- */
 (() => {
-  if (fineMQ.matches && !reduceMQ.matches) {
+  if (fineMQ.matches) {
     const hero = document.querySelector('.hero');
     const orb = document.getElementById('orb');
     if (hero && orb) {
       let rect = null, raf = 0, x = 0, y = 0;
       hero.addEventListener('pointerenter', () => { rect = hero.getBoundingClientRect(); }, { passive: true });
       hero.addEventListener('pointermove', (e) => {
+        if (isCalm()) return;
         if (!rect) rect = hero.getBoundingClientRect();
         x = (e.clientX - rect.left) / rect.width - 0.5;
         y = (e.clientY - rect.top) / rect.height - 0.5;
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; orb.style.setProperty('--px', (x * 2).toFixed(3)); orb.style.setProperty('--py', (y * 2).toFixed(3)); });
+        if (!raf) raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (isCalm()) return;
+          orb.style.setProperty('--px', (x * 2).toFixed(3));
+          orb.style.setProperty('--py', (y * 2).toFixed(3));
+        });
       }, { passive: true });
       hero.addEventListener('pointerleave', () => { rect = null; orb.style.setProperty('--px', '0'); orb.style.setProperty('--py', '0'); });
       window.addEventListener('scroll', () => { rect = null; }, { passive: true });
+      window.addEventListener('myraa:prefs', () => {
+        if (isCalm()) { orb.style.setProperty('--px', '0'); orb.style.setProperty('--py', '0'); }
+      });
     }
     let el = null, trect = null, traf = 0, px = 0, py = 0;
     const reset = (c) => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); };
@@ -450,12 +519,12 @@ void main(){
       if (t !== el) { if (el) reset(el); el = t; trect = t ? t.getBoundingClientRect() : null; }
     }, { passive: true });
     addEventListener('pointermove', (e) => {
-      if (!el || e.pointerType === 'touch') return;
+      if (!el || e.pointerType === 'touch' || isCalm()) return;
       px = e.clientX;
       py = e.clientY;
       if (!traf) traf = requestAnimationFrame(() => {
         traf = 0;
-        if (!el || !trect) return;
+        if (!el || !trect || isCalm()) return;
         const x = Math.min(1, Math.max(0, (px - trect.left) / trect.width));
         const y = Math.min(1, Math.max(0, (py - trect.top) / trect.height));
         el.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
@@ -465,13 +534,15 @@ void main(){
       });
     }, { passive: true });
     window.addEventListener('scroll', () => { if (el) trect = el.getBoundingClientRect(); }, { passive: true });
+    window.addEventListener('myraa:prefs', () => { if (isCalm() && el) reset(el); });
   }
 
   if ('IntersectionObserver' in window) {
     const sections = [...document.querySelectorAll('main > .section')];
-    const groups = sections.map((s) => [...s.querySelectorAll(':scope > .section-head > *, :scope > .grid > *, :scope > .faq > *')]);
+    const groups = sections.map((s) => [...s.querySelectorAll(':scope > .section-head > *, :scope > .grid > *, :scope > .faq > *, :scope > .standalone-panel')]);
+    const revealAll = () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
     const vh = window.innerHeight || 800;
-    if (!reduceMQ.matches) {
+    if (!isCalm()) {
       const io = new IntersectionObserver((es) => {
         for (const e of es) {
           if (!e.isIntersecting) continue;
@@ -481,26 +552,29 @@ void main(){
             el.classList.add('in');
           });
         }
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
       sections.forEach((s, i) => {
-        if (s.getBoundingClientRect().top < vh * 0.9) return;
+        if (s.getBoundingClientRect().top < vh * 0.92) return;
         for (const el of groups[i]) el.classList.add('rv');
         io.observe(s);
       });
       document.documentElement.classList.add('rv-on');
       window.addEventListener('beforeprint', () => document.documentElement.classList.remove('rv-on'));
-      window.addEventListener('hashchange', () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('in')));
+      window.addEventListener('hashchange', revealAll);
+      window.addEventListener('myraa:prefs', () => { if (isCalm()) revealAll(); });
       let st = 0;
       const checkScroll = () => {
         st = 0;
         const h = window.innerHeight || 800;
         for (const s of sections) {
-          if (s.getBoundingClientRect().top < h * 0.96) {
+          if (s.getBoundingClientRect().top < h * 0.98) {
             groups[sections.indexOf(s)].forEach((el) => el.classList.add('in'));
           }
         }
       };
       window.addEventListener('scroll', () => { if (!st) st = setTimeout(checkScroll, 180); }, { passive: true });
+      // Safety net: guarantee no section remains permanently hidden after rapid jumps
+      setTimeout(revealAll, 4500);
     }
 
     const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
