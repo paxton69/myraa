@@ -1,243 +1,601 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYRAA | Your AI companion</title>
-<meta name="description" content="MYRAA is a beta AI companion for Android, with iPhone and Windows coming soon. It talks, thinks and runs your home, with local-first privacy. Releases are published with verifiable checksums.">
-<meta name="theme-color" content="#0A0C10">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://paxton69.github.io/myraa/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MYRAA">
-<meta property="og:title" content="MYRAA | Your AI companion">
-<meta property="og:description" content="Talks, thinks, and runs your home. Beta for Android. iPhone and Windows coming soon.">
-<meta property="og:url" content="https://paxton69.github.io/myraa/">
-<meta property="og:image" content="https://paxton69.github.io/myraa/og-image.svg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<script src="intro.js"></script>
-<script src="app.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MYRAA | Super Intelligence</title>
+    <meta name="description"
+        content="MYRAA Super Intelligence — two powerhouse cores, interactive 3D Knowledge Galaxy, studio Jarvis & MYRAA voice introductions, wearable AR optics, and touchless control. Founded & Owned by Faiz (CEO). Public builds are under development.">
+    <meta name="theme-color" content="#070c14">
+    <meta name="color-scheme" content="dark light">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://myraa.si/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MYRAA">
+    <meta property="og:title" content="MYRAA | Super Intelligence">
+    <meta property="og:description"
+        content="Two powerhouse engines, interactive 3D Knowledge Galaxy, multi-theme optical templates, and studio Jarvis & MYRAA voice introductions. Founded & Owned by Faiz · CEO.">
+    <meta property="og:url" content="https://myraa.si/">
+    <meta property="og:image" content="https://myraa.si/og-image.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="styles.css">
+    <script src="intro.js"></script>
+    <script src="themes.js"></script>
+    <script src="app.js" defer></script>
+    <script src="voice-intro.js" defer></script>
+    <script src="showcase.js" defer></script>
 </head>
-<body class="home">
-<a class="skip" href="#main">Skip to content</a>
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="h-stream" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#3EE6C4"/><stop offset=".5" stop-color="#7CDBFF"/><stop offset="1" stop-color="#8B8CFF"/></linearGradient></defs></svg>
 
-<header class="top">
- <a class="logo" href="index.html" aria-label="MYRAA home"><span class="mark" aria-hidden="true"></span><span>MYRAA</span></a>
- <nav class="nav" aria-label="Primary">
-  <div class="nav-links">
-   <a href="#how">How it works</a><a href="#models">Models</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a>
-  </div>
-  <a class="button sm nav-cta" href="#download">Download</a>
- </nav>
-</header>
+<body class="home cinematic">
+    <div class="aurora-bg" aria-hidden="true"></div>
+    <div class="tex-layer" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
 
-<main id="main">
-<section class="hero" aria-labelledby="hero-title">
- <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
- <div class="hero-grid-floor" aria-hidden="true"></div>
- <div class="hero-inner">
-  <div class="hero-copy">
-   <p class="kicker"><span class="dot" aria-hidden="true"></span>Open beta &middot; Android</p>
-   <h1 id="hero-title"><span class="w">Your</span> <span class="w">AI</span> <span class="w">companion.</span><br><em>Talks, thinks, and runs your home.</em></h1>
-   <p class="intro">MYRAA holds a real voice conversation, remembers what matters to you, and switches your lights from a word. Built local-first: your chats, voice and files are not sent to the MYRAA owner dashboard.</p>
-   <div class="hero-actions">
-    <a class="button lg" href="#download"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download the beta</a>
-    <a class="button subtle lg" href="#models">Meet the models</a>
-   </div>
-   <ul class="trust-row" aria-label="What you can count on">
-    <li><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Local-first by design</li>
-    <li><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Reporting off by default</li>
-    <li><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>SHA-256 verified releases</li>
-   </ul>
-   <p class="footnote">Beta software. Features may vary by device and setup.</p>
-  </div>
-  <div class="orb-stage" aria-hidden="true">
-   <div class="orb" id="orb">
-    <span class="orb-halo"></span>
-    <span class="orb-wave"></span>
-    <span class="orb-wave w2"></span>
-    <span class="orb-sphere"><i class="orb-film"></i><i class="orb-glint"></i></span>
-    <span class="orb-rim"></span>
-    <span class="orb-ignite"></span>
-    <span class="orb-ignite i2"></span>
-    <canvas id="orb-gl" class="orb-gl"></canvas>
-   </div>
-   <div class="orb-hud">
-    <span class="hud-chip c1"><b class="hd"></b>Listening</span>
-    <span class="hud-chip c2"><b class="hd iris"></b>Thinking</span>
-    <span class="hud-chip c3"><b class="hd cyan"></b>Home: 3 lights</span>
-   </div>
-  </div>
- </div>
- <a class="scroll-cue" href="#how"><span>See how it works</span><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
-</section>
-
-<section id="how" class="section how" aria-labelledby="how-title">
- <div class="section-head">
-  <p class="kicker">01 / How it works</p>
-  <h2 id="how-title">Three steps. No manual.</h2>
-  <p>Install it, talk to it, and let it help. You stay in control of every permission.</p>
- </div>
- <ol class="steps">
-  <li class="card step">
-   <span class="step-n" aria-hidden="true">1</span>
-   <h3>Install MYRAA</h3>
-   <p>Download the Android beta from the official release, and check its checksum.</p>
-  </li>
-  <li class="step-link" aria-hidden="true"><svg class="h-link" viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 4H60"/></svg></li>
-  <li class="card step">
-   <span class="step-n" aria-hidden="true">2</span>
-   <h3>Just talk</h3>
-   <p>Say hello or type. MYRAA answers out loud, and voice and text share one conversation.</p>
-  </li>
-  <li class="step-link" aria-hidden="true"><svg class="h-link" viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M0 4H60"/></svg></li>
-  <li class="card step">
-   <span class="step-n" aria-hidden="true">3</span>
-   <h3>It helps, with permission</h3>
-   <p>Switch your lights, remember your preferences, or reach your PC from your phone.</p>
-  </li>
- </ol>
-</section>
-
-<section id="models" class="section" aria-labelledby="models-title">
- <div class="section-head">
-  <p class="kicker">02 / Models</p>
-  <h2 id="models-title">One companion. Three minds.</h2>
-  <p>Pick the mode that fits the moment. Every mode keeps the same conversation and memory.</p>
- </div>
- <div class="grid models">
-  <article class="card model flux h-tilt">
-   <div class="model-top"><span class="glyph flux" aria-hidden="true"></span><span class="badge ok"><b class="bd"></b>Available</span></div>
-   <h3>MYRAA Flux</h3>
-   <p class="model-for">Best for everyday help</p>
-   <p>Fast everyday answers. Quick questions, reminders, small tasks and casual conversation.</p>
-   <p class="model-note"><span class="quiet">Try saying</span>&ldquo;Remind me to call home at 6.&rdquo;</p>
-  </article>
-  <article class="card model rogue h-tilt">
-   <div class="model-top"><span class="glyph rogue" aria-hidden="true"></span><span class="badge ok"><b class="bd"></b>Available</span><span class="badge adult">18+</span></div>
-   <h3>MYRAA Rogue</h3>
-   <p class="model-for">Adults only</p>
-   <p>Unfiltered conversation for adults. Requires an 18+ confirmation in the app before it can be used.</p>
-   <p class="model-note"><span class="quiet">Age check</span>Off until you confirm you are 18 or older.</p>
-  </article>
-  <article class="card model apex">
-   <div class="model-top"><span class="glyph apex" aria-hidden="true"></span><span class="badge soon">Coming soon</span></div>
-   <h3>MYRAA Apex</h3>
-   <p class="model-for">Deep thinking</p>
-   <p>Deep thinking for harder problems, plus PC control that acts only with your permission. Not yet available in the public edition.</p>
-   <form id="waitlist" class="waitlist" novalidate aria-describedby="waitlist-note">
-    <label for="wl-email">Email for the Apex waitlist</label>
-    <div class="wl-row">
-     <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-     <button id="wl-submit" class="button" type="submit" disabled>Join waitlist</button>
-    </div>
-    <label class="consent"><input id="wl-consent" name="consent" type="checkbox" required> <span>I agree that MYRAA may store this email only to tell me when Apex is available. See the <a href="privacy.html#waitlist">privacy notice</a>.</span></label>
-    <p id="waitlist-note" class="quiet small">No newsletter, no tracking. You can ask for removal at any time.</p>
-    <p id="wl-status" class="wl-status" role="status" aria-live="polite"></p>
-   </form>
-  </article>
- </div>
-</section>
-
-<section id="features" class="section" aria-labelledby="features-title">
- <div class="section-head">
-  <p class="kicker">03 / Features</p>
-  <h2 id="features-title">Built to live with you.</h2>
-  <p>All features are in beta. Availability depends on your device, permissions and setup.</p>
- </div>
- <div class="grid bento">
-  <article class="card feature b-voice h-tilt">
-   <div class="demo wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <span class="ico ico-voice" aria-hidden="true"></span>
-   <h3>Voice conversations</h3>
-   <p>Speak naturally and hear MYRAA answer. Voice and typed messages share one conversation.</p>
-  </article>
-  <article class="card feature b-home h-tilt">
-   <div class="demo home-demo">
-    <input type="checkbox" id="demo-light" class="sw-input">
-    <span class="bulb" aria-hidden="true"><i></i></span>
-    <label class="switch" for="demo-light"><span class="track" aria-hidden="true"><span class="knob"></span></span><span class="switch-label">Try it: living room light</span></label>
-   </div>
-   <span class="ico ico-home" aria-hidden="true"></span>
-   <h3>Smart Home</h3>
-   <p>Control lights and switches on your own ESP32 boards from the app or by voice. Hardware setup required.</p>
-  </article>
-  <article class="card feature b-phone h-tilt">
-   <div class="demo remote" aria-hidden="true">
-    <svg viewBox="0 0 220 90">
-     <rect class="dev" x="14" y="14" width="34" height="62" rx="7"/><rect class="dev-scr" x="19" y="22" width="24" height="42" rx="3"/>
-     <rect class="dev" x="140" y="18" width="66" height="44" rx="5"/><rect class="dev-scr" x="146" y="24" width="54" height="32" rx="2"/><path class="dev" d="M132 70h82"/>
-     <path class="beam" d="M54 45C80 30 110 30 134 40"/>
-     <circle class="ping" cx="31" cy="45" r="10"/><circle class="ping p2" cx="31" cy="45" r="10"/>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="h-stream" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="60" y2="0" spreadMethod="reflect">
+                <stop offset="0" stop-color="#3EE6C4" />
+                <stop offset=".5" stop-color="#7CDBFF" />
+                <stop offset="1" stop-color="#9EA0FF" />
+            </linearGradient>
+        </defs>
     </svg>
-   </div>
-   <span class="ico ico-phone" aria-hidden="true"></span>
-   <h3>Phone Remote</h3>
-   <p>Use the Android app as a companion to your PC. Pairing and permissions are your choice.</p>
-  </article>
-  <article class="card feature b-memory h-tilt">
-   <div class="demo constel" aria-hidden="true">
-    <svg viewBox="0 0 320 120">
-     <path class="edge" d="M30 86L86 40L150 66L214 28L284 58M86 40L120 100L150 66M214 28L236 96L284 58"/>
-     <circle class="node" cx="30" cy="86" r="3"/><circle class="node n2" cx="86" cy="40" r="4"/><circle class="node" cx="150" cy="66" r="5"/>
-     <circle class="node n2" cx="214" cy="28" r="3.5"/><circle class="node" cx="284" cy="58" r="4"/><circle class="node n3" cx="120" cy="100" r="3"/><circle class="node n3" cx="236" cy="96" r="3"/>
-    </svg>
-    <span class="mem m1">Prefers tea</span><span class="mem m2">Gym at 7</span><span class="mem m3">Likes lo-fi</span>
-   </div>
-   <span class="ico ico-memory" aria-hidden="true"></span>
-   <h3>Memory</h3>
-   <p>MYRAA can remember preferences and context you share, so you repeat yourself less.</p>
-  </article>
- </div>
-</section>
 
-<section id="privacy" class="section trust" aria-labelledby="trust-title">
- <div class="section-head">
-  <p class="kicker">04 / Privacy</p>
-  <h2 id="trust-title">Private work stays private.</h2>
-  <p>MYRAA's planned public control plane handles install status, software updates, licences and announcements, not remote control of personal devices.</p>
- </div>
- <ul class="grid promises">
-  <li class="card promise"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Your content stays off our dashboard</h3><p>No screen, chat, voice, contacts, files or keystrokes are collected into the MYRAA owner dashboard.</p></div></li>
-  <li class="card promise"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Reporting is opt-in</h3><p>Optional usage and crash reporting is off by default. You choose.</p></div></li>
-  <li class="card promise"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Honest about the network</h3><p>Local actions run on your device. Some AI features may use third-party network services.</p></div></li>
- </ul>
- <p class="trust-more"><a href="privacy.html" class="underlink">How privacy works</a></p>
-</section>
+    <header class="top">
+        <a class="logo" href="index.html" aria-label="MYRAA home"><span class="mark" aria-hidden="true"></span><span>MYRAA</span></a>
+        <nav class="nav" aria-label="Primary">
+            <div class="nav-links">
+                <a href="#models">Engines</a>
+                <a href="#showcase">3D Stage</a>
+                <a href="#standalone">Templates</a>
+                <a href="#features">AR &amp; Air</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#download">Builds</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="a11y-slot" data-a11y-mount></div>
+            <a class="button sm nav-cta" href="#download" data-i18n="nav.status">Under Dev</a>
+        </nav>
+    </header>
 
-<section id="download" class="section downloads" aria-labelledby="download-title">
- <div class="section-head">
-  <p class="kicker">05 / Download</p>
-  <h2 id="download-title">Download MYRAA</h2>
-  <p>Only verified GitHub Releases are linked. If no release is published, the download stays disabled rather than linking to an unverified installer.</p>
- </div>
- <div class="grid two">
-  <article class="card platform" data-os="windows"><div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5l7-1v7H4zM13 4.2l7-1.2v8.5h-7zM4 13h7v7l-7-1zM13 13h7v8l-7-1.2z"/></svg><span>Windows</span></div><h3>Windows</h3><p>Desktop app with PC control and the full MYRAA experience.</p><div class="release"><button type="button" class="button subtle" disabled>Coming soon</button></div></article>
-  <article class="card platform" data-os="ios"><div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 6h2"/></svg><span>iPhone</span></div><h3>iPhone</h3><p>MYRAA for iPhone and iPad is on the way.</p><div class="release"><button type="button" class="button subtle" disabled>Coming soon</button></div></article>
-  <article class="card platform" data-os="android"><div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Android</span></div><h3>Android</h3><p>Android APK beta. Downloads open the official GitHub Release. Installation requires your approval.</p><div id="android-release" class="release"><span class="quiet">Checking release manifest...</span></div></article>
- </div>
- <p class="footnote">Review the SHA-256 checksum before installation. Android update notifications do not auto-install APKs.</p>
-</section>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+            <div class="hero-tex-floor" aria-hidden="true"></div>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.kicker">MYRAA SUPER INTELLIGENCE · ACTIVE BUILD</span></p>
+                    <h1 id="hero-title">
+                        <span class="w" data-i18n="hero.title1">Meet</span>
+                        <span class="w" data-i18n="hero.title2">MYRAA.</span>
+                        <br><em data-i18n="hero.tagline">Two engines. Pure super intelligence.</em>
+                    </h1>
+                    <p class="intro" data-i18n="hero.intro">
+                        One unified personal intelligence bridging natural Hindi &amp; English voice, an interactive 3D Knowledge Galaxy, live Smart Glasses AR, and touchless Air control — Founded &amp; Owned by Faiz (CEO). Public downloads are paused under development; explore the studio voice intro and live 3D stage below.
+                    </p>
+                    <div class="hero-actions">
+                        <button type="button" class="button lg" id="hero-play-intro" data-voice-control>
+                            <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+                            <span data-i18n="hero.cta.voice">Hear Pro Voice Intro</span>
+                        </button>
+                        <a class="button subtle lg" href="#showcase" data-i18n="hero.cta.explore">Explore 3D Stage</a>
+                    </div>
+                    <p class="hero-status-note">
+                        <span class="badge soon"><b class="bd"></b>Downloads Under Development</span>
+                        <span class="hero-owner-credit">Founded &amp; Owned by Faiz · CEO</span>
+                    </p>
+                </div>
 
-<section id="faq" class="section faq-sec" aria-labelledby="faq-title">
- <div class="section-head">
-  <p class="kicker">06 / FAQ</p>
-  <h2 id="faq-title">Straight answers.</h2>
- </div>
- <div class="faq">
-  <details class="card qa"><summary>Is MYRAA finished?</summary><p>No. MYRAA is beta software. Features may vary by device and setup, and you may hit rough edges.</p></details>
-  <details class="card qa"><summary>Why is the download button disabled?</summary><p>We only link verified GitHub Releases. Until a release with a checksum is published, the button stays off on purpose.</p></details>
-  <details class="card qa"><summary>When are iPhone and Windows coming?</summary><p>Both are in progress. Android is available first; iPhone and Windows will appear here when they are ready.</p></details>
-  <details class="card qa"><summary>What does Rogue 18+ mean?</summary><p>Rogue is unfiltered conversation for adults. The app asks for an 18+ confirmation before it can be used.</p></details>
-  <details class="card qa"><summary>Do I need special hardware for Smart Home?</summary><p>Yes. Smart Home controls your own ESP32 boards, and they need to be set up first.</p></details>
-  <details class="card qa"><summary>When is Apex coming?</summary><p>There is no date yet. Join the waitlist above and we will email you once, when it is available.</p></details>
- </div>
-</section>
-</main>
+                <div class="orb-stage" aria-label="Interactive 3D Holographic Core">
+                    <div class="orb-conic-ring" aria-hidden="true"></div>
+                    <div class="orb-reticle r1" aria-hidden="true"></div>
+                    <div class="orb-reticle r2" aria-hidden="true"></div>
+                    <div class="orb-reticle r3" aria-hidden="true"></div>
+                    <div class="orb" id="orb" aria-hidden="true">
+                        <span class="orb-halo"></span>
+                        <span class="orb-wave"></span>
+                        <span class="orb-wave w2"></span>
+                        <span class="orb-sphere"><i class="orb-film"></i><i class="orb-glint"></i></span>
+                        <span class="orb-rim"></span>
+                        <canvas id="orb-gl" class="orb-gl"></canvas>
+                    </div>
+                    <div class="orb-hud" aria-hidden="true">
+                        <span class="hud-chip c1" id="hud-voice"><b class="hd"></b><span>JARVIS · MYRAA</span></span>
+                        <span class="hud-chip c2" id="hud-core-chip"><b class="hd iris"></b><span>NORMAL CORE · READY</span></span>
+                    </div>
+                    <div class="core-switch" role="tablist" aria-label="Core Engine 3D Preview">
+                        <button type="button" role="tab" id="core-mode-normal" class="chip-btn is-on" aria-selected="true">Normal Core</button>
+                        <button type="button" role="tab" id="core-mode-private" class="chip-btn" aria-selected="false">18+ Private Vault</button>
+                    </div>
+                </div>
+            </div>
 
-<footer class="foot"><span class="foot-brand"><span class="mark" aria-hidden="true"></span>&copy; 2026 MYRAA. Beta software.</span><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#main">Back to top</a></div></footer>
+            <section class="voice-deck" aria-label="Pro two-stage voice introduction">
+                <div class="voice-identity">
+                    <span class="voice-beacon" aria-hidden="true"></span>
+                    <div class="voice-meta">
+                        <div class="voice-chain" role="group" aria-label="Voice introduction stage">
+                            <button type="button" class="vc-node is-jarvis is-active" data-voice-step="0" aria-pressed="true">01 JARVIS · EN</button>
+                            <button type="button" class="vc-node is-myraa" data-voice-step="1" aria-pressed="false">02 MYRAA · HI</button>
+                        </div>
+                        <small id="intro-status" role="status">Ready · Jarvis (EN) → MYRAA (HI)</small>
+                    </div>
+                </div>
+                <div class="voice-copy-wrap">
+                    <p id="intro-caption">“Good day. Welcome to MYRAA Super Intelligence — engineered under Founder &amp; CEO Faiz.”</p>
+                    <details class="voice-transcript">
+                        <summary>Full voice transcript</summary>
+                        <p><strong>01 Jarvis (EN):</strong> “Good day. Welcome to MYRAA Super Intelligence — engineered under Founder &amp; CEO Faiz. One unified thread powering two elite engines: Normal Core for daily speed, and an isolated 18+ Private Vault. Explore live 3D Galaxy memory, wearable optics, and touchless control below. Handing over to MYRAA.”</p>
+                        <p><strong>02 MYRAA (HI/Hinglish):</strong> “नमस्ते, मैं मायरा हूँ — आम चैट बॉट नहीं, आपकी असली सुपर इंटेलिजेंस। PDF पढ़कर 3D Galaxy में जोड़ना हो, Smart Glasses से लाइव AR देखना हो, या इशारे से PC &amp; Lights चलाना हो — अभी हमारे डाउनलोड बिल्ड्स अंडर डेवलपमेंट हैं, तब तक नीचे लाइव 3D स्टेज और थीम्स ज़रूर एक्सप्लोर करें।”</p>
+                    </details>
+                </div>
+                <button id="intro-toggle" class="intro-toggle" type="button" data-voice-control>Play intro</button>
+                <div class="voice-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <audio id="intro-audio" preload="metadata" src="audio/jarvis-intro.wav"></audio>
+            </section>
+
+            <div class="flow-strip" aria-label="Experience overview">
+                <div class="flow-node"><b>01</b><span data-i18n="flow.1">Hear Jarvis &amp; MYRAA</span></div>
+                <i class="flow-beam" aria-hidden="true"></i>
+                <div class="flow-node"><b>02</b><span data-i18n="flow.2">Explore 3D &amp; Templates</span></div>
+                <i class="flow-beam" aria-hidden="true"></i>
+                <div class="flow-node"><b>03</b><span data-i18n="flow.3">Builds Under Development</span></div>
+            </div>
+        </section>
+
+        <section id="models" class="section" aria-labelledby="models-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="models.kicker">Two-Engine Architecture</span></p>
+                <h2 id="models-title" data-i18n="models.title">One thread. Two powerhouses.</h2>
+                <p data-i18n="models.sub">Balanced speed and safe boundaries on Normal Core, plus an isolated 18+ Private Vault kept strictly separate — with zero telemetry.</p>
+            </div>
+            <div class="grid models-two">
+                <article class="card model tier-fast h-tilt sd-reveal">
+                    <div class="model-top">
+                        <span class="glyph tier-fast" aria-hidden="true"></span>
+                        <span class="badge ok"><b class="bd"></b>Guarded Super Engine</span>
+                    </div>
+                    <h3 data-i18n="models.core.title">MYRAA Core (Normal)</h3>
+                    <p data-i18n="models.core.desc">High-speed daily intelligence across voice, PDF/image synthesis, 3D Memory Galaxy, family/elder accessibility, and smart home &amp; desktop orchestration.</p>
+                    <p class="model-note"><span class="quiet">Everyday driver</span>“Organize my notes into the 3D Galaxy and summarize today’s PDF.”</p>
+                </article>
+                <article class="card model tier-private h-tilt sd-reveal">
+                    <div class="model-top">
+                        <span class="glyph tier-private" aria-hidden="true"></span>
+                        <span class="badge adult">18+ Unrestricted</span>
+                        <span class="badge soon">Locked by Default</span>
+                    </div>
+                    <h3 data-i18n="models.private.title">MYRAA Private Vault</h3>
+                    <p data-i18n="models.private.desc">A dedicated unrestricted powerhouse inside a strict per-user vault. Requires explicit 18+ confirmation, stays encrypted, and never leaks into Normal Core.</p>
+                    <p class="model-note"><span class="quiet">Zero telemetry · Isolated sandbox</span>“Switch to Private Vault for uncensored deep reasoning and private sessions.”</p>
+                </article>
+            </div>
+
+            <div class="card early-access-strip h-tilt sd-reveal">
+                <div class="ea-copy">
+                    <span class="badge soon">Builds Under Development</span>
+                    <h3>Get notified when public packages unlock</h3>
+                    <p class="quiet small">Zero spam, zero tracking — used strictly when mobile &amp; desktop packages exit under-development hardening.</p>
+                </div>
+                <form id="waitlist" class="waitlist ea-form" novalidate aria-describedby="waitlist-note">
+                    <label for="wl-email" class="visually-hidden">Email for early access release alerts</label>
+                    <div class="wl-row">
+                        <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+                        <button id="wl-submit" class="button" type="submit" disabled>Notify me</button>
+                    </div>
+                    <label class="consent"><input id="wl-consent" name="consent" type="checkbox" required> <span>Notify me only when MYRAA builds launch (<a href="privacy.html#waitlist">privacy</a>).</span></label>
+                    <p id="waitlist-note" class="visually-hidden">Zero spam or tracking.</p>
+                    <p id="wl-status" class="wl-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="showcase" class="section" aria-labelledby="showcase-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span>Interactive 3D Stage &amp; Studio</p>
+                <h2 id="showcase-title" data-i18n="showcase.title">Live 3D Stage &amp; Templates — try it here.</h2>
+                <p data-i18n="showcase.sub">Spin the 3D Knowledge Galaxy, switch live themes &amp; optical UI templates, watch voice FFT waves, or test commands locally with zero external traffic.</p>
+            </div>
+
+            <div class="card studio-toolbar h-tilt sd-reveal" aria-label="Live theme and interface template customizer">
+                <div class="st-group">
+                    <span class="st-label">UI Templates (Surface &amp; Density)</span>
+                    <div class="st-pills" role="group" aria-label="Interface templates">
+                        <button type="button" class="chip-btn tpl-chip is-on" data-set-template="command" aria-pressed="true">Command HUD</button>
+                        <button type="button" class="chip-btn tpl-chip" data-set-template="creator" aria-pressed="false">Creator Glass</button>
+                        <button type="button" class="chip-btn tpl-chip" data-set-template="elder" aria-pressed="false">Elder Care A+</button>
+                        <button type="button" class="chip-btn tpl-chip" data-set-template="stealth" aria-pressed="false">Stealth Blade</button>
+                    </div>
+                </div>
+                <div class="st-group">
+                    <span class="st-label">Optical Color Themes</span>
+                    <div class="st-pills" role="group" aria-label="Color themes">
+                        <button type="button" class="chip-btn theme-chip is-on" data-set-theme="holo-mint" aria-pressed="true">Holo Mint</button>
+                        <button type="button" class="chip-btn theme-chip" data-set-theme="obsidian-gold" aria-pressed="false">Obsidian Gold</button>
+                        <button type="button" class="chip-btn theme-chip" data-set-theme="cyber-rose" aria-pressed="false">Cyber Rose</button>
+                        <button type="button" class="chip-btn theme-chip" data-set-theme="solar-sunset" aria-pressed="false">Solar Sunset</button>
+                        <button type="button" class="chip-btn theme-chip" data-set-theme="neon-sky" aria-pressed="false">Neon Sky</button>
+                        <button type="button" class="chip-btn theme-chip" data-set-theme="clean-light" aria-pressed="false">Clean Light</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid showcase-grid showcase-tri">
+                <article class="card showcase-card galaxy-card h-tilt sd-reveal">
+                    <div class="showcase-head">
+                        <div>
+                            <h3 data-i18n="showcase.galaxy.title">Interactive 3D Knowledge Galaxy</h3>
+                            <p class="quiet small" data-i18n="showcase.galaxy.sub">Drag the 3D sphere to orbit or tap any node below to inspect isolated memory stars.</p>
+                        </div>
+                        <span class="badge match">3D Perspective</span>
+                    </div>
+                    <div class="galaxy-stage">
+                        <canvas id="galaxy-canvas" class="galaxy-canvas" aria-label="Interactive rotating 3D Knowledge Galaxy visualization"></canvas>
+                    </div>
+                    <div class="galaxy-tabs" role="tablist" aria-label="Knowledge Galaxy memory nodes">
+                        <button type="button" role="tab" class="chip-btn is-on" data-galaxy-node="core" aria-selected="true">Core</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="ocr" aria-selected="false">PDF &amp; OCR</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="glasses" aria-selected="false">Smart Glasses</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="home" aria-selected="false">Home Mesh</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="pc" aria-selected="false">Remote PC</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="voice" aria-selected="false">Voice</button>
+                        <button type="button" role="tab" class="chip-btn" data-galaxy-node="private" aria-selected="false">18+ Vault</button>
+                    </div>
+                    <div class="galaxy-detail" role="region" aria-live="polite">
+                        <strong id="galaxy-node-title">CORE MEMORY</strong>
+                        <p id="galaxy-node-desc" class="quiet small">Unified per-user memory graph bridging voice, PDFs, AR scans &amp; workspace state with zero cross-user telemetry.</p>
+                    </div>
+                </article>
+
+                <article class="card showcase-card mood-card h-tilt sd-reveal">
+                    <div class="showcase-head">
+                        <div>
+                            <h3 data-i18n="showcase.voice.title">Pro Voice &amp; Frequency Deck</h3>
+                            <p id="mood-status" class="quiet small" role="status">Calm · Slow, steady wave for quiet planning</p>
+                        </div>
+                        <span class="badge match">Live WebAudio FFT</span>
+                    </div>
+                    <div class="mood-stage">
+                        <canvas id="mood-canvas" class="mood-canvas" aria-hidden="true"></canvas>
+                    </div>
+                    <p id="mood-quote" class="mood-quote">“Take a breath — let’s break your day into 3 easy steps.”</p>
+                    <div class="mood-controls" role="group" aria-label="Voice mood presets">
+                        <button type="button" class="chip-btn is-on" data-mood="calm" aria-pressed="true">Calm</button>
+                        <button type="button" class="chip-btn" data-mood="focused" aria-pressed="false">Focused</button>
+                        <button type="button" class="chip-btn" data-mood="cheerful" aria-pressed="false">Cheerful</button>
+                        <button type="button" class="chip-btn" data-mood="friendly" aria-pressed="false">Friendly</button>
+                        <button type="button" class="chip-btn" data-mood="night" aria-pressed="false">Night</button>
+                    </div>
+                    <div class="mood-actions">
+                        <div class="voice-btn-row">
+                            <button type="button" class="button sm" id="mood-play" data-voice-control>Play full intro</button>
+                            <button type="button" class="button subtle sm" id="mood-play-jarvis" data-voice-control>01 Jarvis (EN)</button>
+                            <button type="button" class="button subtle sm" id="mood-play-myraa" data-voice-control>02 MYRAA (HI)</button>
+                        </div>
+                        <p class="quiet small" data-i18n="showcase.voice.note">Plays real studio-mastered Jarvis &amp; MYRAA voice tracks natively in-browser with zero external API keys.</p>
+                    </div>
+                </article>
+
+                <article class="card showcase-card sandbox-card h-tilt sd-reveal">
+                    <div class="showcase-head">
+                        <div>
+                            <h3 data-i18n="showcase.sandbox.title">Local Browser Command Lab</h3>
+                            <p class="quiet small" data-i18n="showcase.sandbox.sub">Test instant local commands — time, math, Hinglish chat, theme switch, 3D core switch, or UI template toggle.</p>
+                        </div>
+                        <span class="badge ok" data-i18n="showcase.sandbox.badge">Offline · 0 Network Calls</span>
+                    </div>
+                    <div id="sandbox-log" class="sandbox-log" role="log" aria-live="polite" aria-label="Local browser command lab log"></div>
+                    <div class="sandbox-chips" role="group" aria-label="Quick local commands">
+                        <button type="button" class="chip-btn" data-sandbox-cmd="theme gold">theme gold</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="template glass">template glass</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="private">18+ core</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="core">normal core</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="namaste">namaste</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="18% of 500">18% of 500</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="time">time</button>
+                        <button type="button" class="chip-btn" data-sandbox-cmd="help">help</button>
+                    </div>
+                    <form id="sandbox-form" class="sandbox-form" autocomplete="off">
+                        <label for="sandbox-input" class="visually-hidden">Type a local preview command</label>
+                        <input id="sandbox-input" name="command" type="text" maxlength="120" placeholder="Try: theme gold, template stealth, private, 18% of 500…">
+                        <button class="button sm" type="submit">Run</button>
+                        <button class="button subtle sm" id="sandbox-clear" type="button">Clear</button>
+                    </form>
+                </article>
+            </div>
+        </section>
+
+        <section id="standalone" class="section" aria-labelledby="standalone-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span>Adaptive Architecture</p>
+                <h2 id="standalone-title" data-i18n="standalone.title">Mobile, Desktop &amp; AR Optics — one unified brain.</h2>
+                <p data-i18n="standalone.sub">Built to run across phone, desktop, and smart eyewear with modular templates, procedural optical textures, and zero vendor lock-in.</p>
+            </div>
+            <div class="card standalone-panel h-tilt sd-reveal">
+                <div class="standalone-top">
+                    <div class="standalone-lead">
+                        <p class="standalone-badges">
+                            <span class="badge ok"><b class="bd"></b>Two Powerhouse Cores</span>
+                            <span class="badge match">6 Adaptive Themes</span>
+                            <span class="badge match">4 UI Templates</span>
+                            <span class="badge match">3D Knowledge Galaxy</span>
+                            <span class="badge match">Optical Textures</span>
+                            <span class="badge soon">Builds Under Dev</span>
+                        </p>
+                        <h3>Designed for zero API dependencies and clean architectural ownership.</h3>
+                        <p>Explore the WebGL dual-core orb, drag the 3D Knowledge Galaxy, flip optical textures with Command HUD or Elder Care A+ templates, and test Smart Glasses AR — all right here while native packages finish hardening.</p>
+                    </div>
+                    <div class="standalone-action">
+                        <a class="button lg" href="#download" data-i18n="standalone.cta">View Build Status</a>
+                        <p class="quiet small">Installer downloads are currently paused under development.</p>
+                    </div>
+                </div>
+                <div class="standalone-tiers">
+                    <div class="tier-box">
+                        <h4>Dual-Core Isolation</h4>
+                        <ul>
+                            <li><strong>MYRAA Core:</strong> Fast daily reasoning, vision &amp; voice</li>
+                            <li><strong>MYRAA Private:</strong> Isolated 18+ vault, locked by default</li>
+                            <li>Instant mode separation inside a single clean workflow</li>
+                            <li>Zero owner-dashboard chat snooping</li>
+                        </ul>
+                    </div>
+                    <div class="tier-box">
+                        <h4>Studio Voice &amp; Immersion</h4>
+                        <ul>
+                            <li>Dual voice identities: <strong>Jarvis (EN)</strong> &amp; <strong>MYRAA (HI)</strong></li>
+                            <li>Natural pacing with studio acoustic breathing &amp; warmth</li>
+                            <li>Real-time WebAudio FFT spectrum reactivity</li>
+                            <li>Full transcript + screen-reader captions included</li>
+                        </ul>
+                    </div>
+                    <div class="tier-box">
+                        <h4>Futuristic Textures &amp; 3D</h4>
+                        <ul>
+                            <li>Interactive WebGL 3D holographic core sphere</li>
+                            <li>Rotatable 3D Knowledge Galaxy constellation</li>
+                            <li>3D Smart Home architectural dome &amp; AR visor</li>
+                            <li>Procedural optical film &amp; bevel hardware textures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="everyone" class="section" aria-labelledby="everyone-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span>All-Ages Ergonomics</p>
+                <h2 id="everyone-title" data-i18n="everyone.title">Made for everyone.</h2>
+                <p data-i18n="everyone.sub">Playful and vivid for kids and students, futuristic for creators, ultra-fast for daily productivity, and crystal-clear for elders.</p>
+            </div>
+            <div class="grid everyone-grid">
+                <article class="card age-card h-tilt sd-reveal">
+                    <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.8 2.7 3 6 3s6-1.2 6-3v-5.5"/></svg></span>
+                    <h3 data-i18n="everyone.kids.title">Students &amp; Kids</h3>
+                    <p data-i18n="everyone.kids.desc">Hinglish study guidance, instant local math &amp; PDF synthesis inside the 3D Knowledge Galaxy.</p>
+                </article>
+                <article class="card age-card h-tilt sd-reveal">
+                    <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="m12 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/></svg></span>
+                    <h3 data-i18n="everyone.creators.title">Creators &amp; Builders</h3>
+                    <p data-i18n="everyone.creators.desc">Creator Glass &amp; Obsidian Gold templates, WebGL particle surfaces, AR concepts, and extensible local workflows.</p>
+                </article>
+                <article class="card age-card h-tilt sd-reveal">
+                    <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <h3 data-i18n="everyone.daily.title">Daily Command</h3>
+                    <p data-i18n="everyone.daily.desc">Voice-first briefings, remote workspace gestures, smart room lighting, and instant capped wearable confirmations.</p>
+                </article>
+                <article class="card age-card h-tilt sd-reveal">
+                    <span class="age-ico" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>
+                    <h3 data-i18n="everyone.elders.title">Elders &amp; Accessibility</h3>
+                    <p data-i18n="everyone.elders.desc">Clean Light daylight mode, Elder Care A+ template, A+ text scaling, Calm motion toggle, and &gt;=44px tap targets.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="features" class="section" aria-labelledby="features-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span>Interactive Prototypes</p>
+                <h2 id="features-title" data-i18n="features.title">Built for real next-gen action.</h2>
+                <p data-i18n="features.sub">Test Smart Glasses AR optics, spin the 3D Smart Home Dome, and trigger touchless MYRAA Air gestures right in the cards below.</p>
+            </div>
+            <div class="grid bento">
+                <article class="card feature b-vision h-tilt sd-reveal">
+                    <div class="demo ar-demo" id="ar-demo">
+                        <div class="ar-optics">
+                            <div class="ar-lens left-lens">
+                                <span class="ar-tag">01 · RECEIPT SCAN</span>
+                                <strong class="ar-val">CAFE #409 · ₹120</strong>
+                                <span class="ar-scan-line" aria-hidden="true"></span>
+                            </div>
+                            <div class="ar-lens right-lens">
+                                <span class="ar-tag">02 · SAFE POOL QR</span>
+                                <span class="ar-badge" id="ar-status">CAFE RECEIPT #409 · ₹120 · Voice Wait</span>
+                                <span class="ar-shockwave" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                        <button type="button" class="button sm ar-trigger" id="ar-pay-btn" aria-pressed="false">Say “Confirm Pay”</button>
+                    </div>
+                    <div class="feature-top">
+                        <span class="ico ico-svg" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                        <span class="badge ok">Interactive AR Preview</span>
+                    </div>
+                    <h3>Smart Glasses Live AR &amp; Capped QR Pay</h3>
+                    <p>Scan physical receipts in real time and authorize capped payments (₹500 Safe Pool) purely by spoken confirmation while keeping primary vaults unreachable.</p>
+                </article>
+
+                <article class="card feature b-air h-tilt sd-reveal">
+                    <div class="demo air-demo" id="air-demo">
+                        <svg class="air-hand" viewBox="0 0 120 110" aria-hidden="true">
+                            <path class="bone" d="M60 95V62M60 62L40 44L30 28M60 62L52 24M60 62L66 20M60 62L79 26M60 62L90 42" />
+                            <circle class="joint j1" cx="40" cy="44" r="3" />
+                            <circle class="joint" cx="30" cy="28" r="3.5" />
+                            <circle class="joint j2" cx="52" cy="24" r="3.5" />
+                            <circle class="joint j3" cx="66" cy="20" r="3.5" />
+                            <circle class="joint" cx="79" cy="26" r="3" />
+                            <circle class="joint" cx="90" cy="42" r="3" />
+                            <circle class="joint palm" cx="60" cy="62" r="5" />
+                            <circle class="pinch-ring" cx="41" cy="26" r="14" />
+                        </svg>
+                        <div class="air-modes" role="group" aria-label="Hand gesture modes">
+                            <button type="button" class="air-pill is-on" data-gesture="pinch">Pinch · Click</button>
+                            <button type="button" class="air-pill" data-gesture="scroll">V-Pose · Scroll</button>
+                            <button type="button" class="air-pill" data-gesture="swipe">Swipe · Volume</button>
+                            <button type="button" class="air-pill" data-gesture="draw">Air Draw</button>
+                        </div>
+                    </div>
+                    <p id="air-readout" class="quiet small air-readout">Air Pinch · Instant left-click &amp; file grab (0ms latency)</p>
+                    <div class="feature-top">
+                        <span class="ico ico-svg" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5m0-1V4a2 2 0 0 0-4 0v7m0-1V5a2 2 0 0 0-4 0v9l-1.4-1.4a2 2 0 0 0-2.8 2.8L7.5 21h9a4 4 0 0 0 4-4v-4a2 2 0 0 0-2.5-2Z"/></svg></span>
+                        <span class="badge soon">Gesture Tracking</span>
+                    </div>
+                    <h3>Touchless Control (MYRAA Air)</h3>
+                    <p>Point, pinch, scroll, adjust media, or Air Draw using camera hand landmarks — zero touch required.</p>
+                </article>
+
+                <article class="card feature b-home h-tilt sd-reveal">
+                    <div class="demo home-demo">
+                        <canvas id="home-3d-canvas" class="home-3d-canvas" aria-hidden="true"></canvas>
+                        <input type="checkbox" id="demo-light" class="sw-input">
+                        <label class="switch" for="demo-light">
+                            <span class="track" aria-hidden="true"><span class="knob"></span></span>
+                            <span class="switch-label">3D Home Dome</span>
+                        </label>
+                    </div>
+                    <div class="feature-top">
+                        <span class="ico ico-home" aria-hidden="true"></span>
+                        <span class="badge ok">Interactive 3D Mesh</span>
+                    </div>
+                    <h3>MYRAA Smart Home Mesh</h3>
+                    <p>Flip room switches and watch the 3D volumetric home dome light up across 44 local Wi-Fi relays by voice or tap.</p>
+                </article>
+
+                <article class="card feature b-voice h-tilt sd-reveal">
+                    <div class="demo wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="feature-top"><span class="ico ico-voice" aria-hidden="true"></span><span class="badge match">Human-Realism Core</span></div>
+                    <h3>Dual-Identity Natural Voice</h3>
+                    <p>Command with Jarvis in English or converse warmly with MYRAA in natural Hindi and Hinglish with genuine acoustic cadence.</p>
+                </article>
+
+                <article class="card feature b-phone h-tilt sd-reveal">
+                    <div class="demo remote" aria-hidden="true">
+                        <svg viewBox="0 0 220 90">
+                            <rect class="dev" x="14" y="14" width="34" height="62" rx="7"/><rect class="dev-scr" x="19" y="22" width="24" height="42" rx="3"/>
+                            <rect class="dev" x="140" y="18" width="66" height="44" rx="5"/><rect class="dev-scr" x="146" y="24" width="54" height="32" rx="2"/><path class="dev" d="M132 70h82"/>
+                            <path class="beam" d="M54 45C80 30 110 30 134 40"/>
+                            <circle class="ping" cx="31" cy="45" r="10"/><circle class="ping p2" cx="31" cy="45" r="10"/>
+                        </svg>
+                    </div>
+                    <div class="feature-top"><span class="ico ico-phone" aria-hidden="true"></span><span class="badge soon">Encrypted Link</span></div>
+                    <h3>Remote Workstation Orchestration</h3>
+                    <p>Execute local workspace automations and sync code or documents seamlessly from your pocket.</p>
+                </article>
+
+                <article class="card feature b-studio h-tilt sd-reveal">
+                    <div class="demo studio-demo" aria-hidden="true">
+                        <div class="st-rail">
+                            <span class="st-pill">PDF / SLIDES OCR</span>
+                            <span class="st-pill">3D MEMORY LINKS</span>
+                            <span class="st-pill">VISUAL ANALYSIS</span>
+                            <span class="st-pill">4 UI TEMPLATES</span>
+                            <span class="st-pill">6 THEMES</span>
+                            <span class="st-pill">CITED SYNTHESIS</span>
+                        </div>
+                        <div class="st-cite"><b class="st-dot"></b><span>Unified multimodal pipeline · local-first orchestration</span></div>
+                    </div>
+                    <div class="feature-top">
+                        <span class="ico ico-svg" aria-hidden="true"><svg class="bi" viewBox="0 0 24 24"><path d="m12 3 1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8Z"/></svg></span>
+                        <span class="badge soon">Multi-File Engine</span>
+                    </div>
+                    <h3>Any-File Synthesis &amp; Multimodal Studio</h3>
+                    <p>Drop photos, dense PDFs, presentations, or audio recordings — MYRAA structures every insight straight into your 3D Knowledge Galaxy.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="privacy" class="section trust" aria-labelledby="trust-title">
+            <div class="section-head">
+                <h2 id="trust-title" data-i18n="privacy.title">What stays private?</h2>
+                <p data-i18n="privacy.sub">Your conversations, memories, and private vault never touch public dashboards.</p>
+            </div>
+            <ul class="grid promises">
+                <li class="card promise sd-reveal"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Zero chat telemetry</h3><p>Personal queries and vault threads remain shielded from owner administration panels.</p></div></li>
+                <li class="card promise sd-reveal"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Strict dual-engine sandboxing</h3><p>MYRAA Core and 18+ Private Vault isolate memory scopes, tokens, and permissions separately.</p></div></li>
+                <li class="card promise sd-reveal"><svg class="bi chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><div><h3>Safe hardware limits</h3><p>Wearable QR authorizations stay strictly inside a small capped pool while primary accounts stay unreachable.</p></div></li>
+            </ul>
+        </section>
+
+        <section id="download" class="section downloads" aria-labelledby="download-title">
+            <div class="section-head">
+                <p class="kicker"><span class="dot" aria-hidden="true"></span>Release Pipeline Status</p>
+                <h2 id="download-title" data-i18n="download.title">Builds · Under Development</h2>
+                <p data-i18n="download.sub">Public download buttons are turned off while mobile, desktop, and smart-eyewear packages finish final engineering verification.</p>
+            </div>
+            <div class="grid download-four">
+                <article class="card platform h-tilt sd-reveal" data-os="android">
+                    <div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile App</span></div>
+                    <span class="badge soon">Under Development</span>
+                    <h3>Standalone Mobile Edition</h3>
+                    <p>Native pocket client with dual engines, studio offline voice, 3D Memory Galaxy, and device orchestration — currently completing release hardening.</p>
+                    <div id="android-release" class="release">
+                        <strong>Active Build Track · Hardening</strong>
+                        <button type="button" class="button subtle" disabled>Under Development</button>
+                        <p class="quiet small">Dual-core routing &amp; studio voice packaging finalizing.</p>
+                    </div>
+                </article>
+                <article class="card platform h-tilt sd-reveal" data-os="desktop">
+                    <div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Workstation</span></div>
+                    <span class="badge soon">Under Development</span>
+                    <h3>Desktop Command Suite</h3>
+                    <p>High-throughput workstation workspace linking MYRAA Air gestures, local automation, and shared 3D memory graphs — paused in active build.</p>
+                    <div class="release">
+                        <strong>Desktop Package · In Engineering</strong>
+                        <button type="button" class="button subtle" disabled>Under Development</button>
+                        <p class="quiet small">Native desktop shell &amp; air-gesture daemon hardening.</p>
+                    </div>
+                </article>
+                <article class="card platform h-tilt sd-reveal" data-os="glasses">
+                    <div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-2.2 1.8-4 4-4h2l1.5 2h3L15 8h2a4 4 0 0 1 0 8h-1.5a4 4 0 0 1-3.5-2.1 4 4 0 0 1-3.5 2.1H7a4 4 0 0 1-4-4Z"/></svg><span>Eyewear AR</span></div>
+                    <span class="badge soon">Under Development</span>
+                    <h3>Smart Wearable Optics</h3>
+                    <p>First-person voice-locked bill parsing and capped QR payments engineered for ultra-low-latency HUD glasses.</p>
+                    <div class="release">
+                        <strong>Wearable Bridge · Prototype</strong>
+                        <button type="button" class="button subtle" disabled>Under Development</button>
+                        <p class="quiet small">Real-time HUD optics &amp; ₹500 safe pool checks active.</p>
+                    </div>
+                </article>
+                <article class="card platform h-tilt sd-reveal" data-os="ios">
+                    <div class="device"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 6h2"/></svg><span>Tablet &amp; Compact</span></div>
+                    <span class="badge soon">Under Development</span>
+                    <h3>Cross-Device Companion</h3>
+                    <p>Unified interface presets sharing your selected theme, 3D Memory Galaxy, and two-engine preferences seamlessly.</p>
+                    <div class="release">
+                        <strong>Companion Shell · Planned</strong>
+                        <button type="button" class="button subtle" disabled>Under Development</button>
+                        <p class="quiet small">Synced themes, templates &amp; memory staging queued.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="faq" class="section faq-sec" aria-labelledby="faq-title">
+            <div class="section-head">
+                <h2 id="faq-title" data-i18n="faq.title">Quick answers.</h2>
+            </div>
+            <div class="faq">
+                <details class="card qa"><summary>Why are MYRAA Core and Private separated?</summary><p>MYRAA Core keeps daily intelligence crisp, fast, and family-safe. MYRAA Private unlocks unrestricted 18+ capability inside an isolated encrypted sandbox with zero cross-bleed.</p></details>
+                <details class="card qa"><summary>Why are downloads marked Under Development?</summary><p>Direct public downloads are intentionally paused while human-realism voice, dual-engine routing, and standalone mobile packaging complete final quality checks.</p></details>
+                <details class="card qa"><summary>How do themes and UI templates work right here?</summary><p>Use the top toolbar or the Live Stage controls to switch instantly across 6 visual themes (including Obsidian Gold and Clean Light) and 4 ergonomic UI templates (HUD, Glass, Elder Care A+, Stealth).</p></details>
+                <details class="card qa"><summary>Does the 3D showcase send data anywhere?</summary><p>No. Every voice clip, 3D Knowledge Galaxy interaction, WebGL shader, AR scan prototype, and Command Lab command runs 100% locally in your browser.</p></details>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span class="foot-brand"><span class="mark" aria-hidden="true"></span>&copy; 2027 MYRAA Super Intelligence · Founded &amp; Owned by Faiz · CEO</span>
+        <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#main">Top</a></div>
+    </footer>
 </body>
+
 </html>
