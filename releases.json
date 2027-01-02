@@ -1,12 +1,6 @@
 {
   "schema": "MYRAA-RELEASES-V1",
   "windows": null,
-  "android": {
-    "version": "2.21.19",
-    "url": "https://github.com/paxton69/myraa/releases/download/v2.21.19/MYRAA-android-2.21.19.apk",
-    "sha256": "13102171bf800bc2aa4f90a73466b7d6906dea8fe3589ff0e3f2552a600e8e12",
-    "bytes": 66227651,
-    "notes": "Shared public workspace with corrected Galaxy 3D assets. Limited upstream text availability; voice and advanced Studio disabled. Physical Android validation pending."
-  },
-  "notes": "Android v2.21.19 cloud beta. Shared public workspace is available on PC in a browser. Native Windows and iOS releases pending."
+  "android": null,
+  "notes": "Public client downloads are currently paused under development. Interactive previews run locally in browser."
 }
