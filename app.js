@@ -1,77 +1,30 @@
 'use strict';
-/* MYRAA public site. No frameworks, no third-party scripts, DOM built with textContent only. */
+/* MYRAA public site. Zero third-party frameworks, strict CSP compliant, DOM built safely via textContent. */
 
-/* ---------- Verified downloads (fail closed) ---------- */
-const targetIds = { android: 'android-release' };
-const officialAndroidRelease = (release) => {
-  try {
-    const u = new URL(release.url);
-    return (
-      /^[0-9]+(?:\.[0-9]+){1,3}$/.test(release.version) &&
-      u.href === `https://github.com/paxton69/myraa/releases/download/v${release.version}/MYRAA-android-${release.version}.apk`
-    );
-  } catch {
-    return false;
-  }
-};
-function addText(parent, tag, content, className) {
-  const e = document.createElement(tag);
-  if (className) e.className = className;
-  e.textContent = content;
-  parent.appendChild(e);
-  return e;
-}
-function render(type, release) {
-  const box = document.getElementById(targetIds[type]);
+/* ---------- Build status gate: downloads paused & under development ---------- */
+(() => {
+  const box = document.getElementById('android-release');
   if (!box) return;
   box.replaceChildren();
-  if (
-    !release ||
-    !officialAndroidRelease(release) ||
-    !/^[a-f0-9]{64}$/i.test(release.sha256 || '') ||
-    !Number.isSafeInteger(release.bytes) ||
-    release.bytes <= 0
-  ) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'button subtle';
-    b.disabled = true;
-    b.textContent = 'Download unavailable';
-    box.appendChild(b);
-    addText(box, 'p', 'Reload to check the latest release.', 'quiet small');
-    return;
-  }
-  addText(box, 'strong', 'v' + release.version + ' · ' + (release.bytes / (1024 * 1024)).toFixed(1) + ' MiB');
-  const badge = document.getElementById('hero-release-version');
-  if (badge) badge.textContent = 'v' + release.version;
-  const link = document.createElement('a');
-  link.className = 'button';
-  link.href = release.url;
-  link.rel = 'noopener noreferrer';
-  link.target = '_blank';
-  link.textContent = 'Download APK';
-  box.appendChild(link);
-  const details = document.createElement('details');
-  addText(details, 'summary', 'Verify download');
-  addText(details, 'small', 'SHA-256: ' + release.sha256, 'code');
-  box.appendChild(details);
-  if (typeof release.notes === 'string' && release.notes.trim()) {
-    addText(box, 'p', release.notes.trim().slice(0, 300), 'quiet small');
-  }
-}
-fetch('releases.json', { cache: 'no-store' })
-  .then((r) => {
-    if (!r.ok) throw Error('no manifest');
-    return r.json();
-  })
-  .then((data) => {
-    for (const k of Object.keys(targetIds)) render(k, data && data[k]);
-  })
-  .catch(() => {
-    for (const k of Object.keys(targetIds)) render(k, null);
-  });
 
-/* ---------- Deep & desktop waitlist: POST {email, consent:true} to /v1/waitlist ---------- */
+  const ver = document.createElement('strong');
+  ver.textContent = 'Active Build Track · Hardening';
+  box.appendChild(ver);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'button subtle';
+  btn.disabled = true;
+  btn.textContent = 'Under Development';
+  box.appendChild(btn);
+
+  const note = document.createElement('p');
+  note.className = 'quiet small';
+  note.textContent = 'Dual-core routing & studio voice packaging finalizing.';
+  box.appendChild(note);
+})();
+
+/* ---------- Early-access notifications: POST {email, consent:true} to /v1/waitlist ---------- */
 (() => {
   const form = document.getElementById('waitlist');
   if (!form) return;
@@ -94,16 +47,8 @@ fetch('releases.json', { cache: 'no-store' })
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const v = email.value.trim();
-    if (!emailOk(v)) {
-      say('Enter a valid email address.', 'warn');
-      email.focus();
-      return;
-    }
-    if (!consent.checked) {
-      say('Tick the consent box to join.', 'warn');
-      consent.focus();
-      return;
-    }
+    if (!emailOk(v)) { say('Enter a valid email address.', 'warn'); email.focus(); return; }
+    if (!consent.checked) { say('Tick the consent box to join.', 'warn'); consent.focus(); return; }
     busy = true;
     sync();
     say('Joining...');
@@ -120,17 +65,15 @@ fetch('releases.json', { cache: 'no-store' })
       });
       clearTimeout(t);
       let data = null;
-      try {
-        data = await r.json();
-      } catch {}
+      try { data = await r.json(); } catch {}
       if (r.ok && data && data.ok === true) {
-        say('Added to the early access list.', 'ok');
+        say('Added to early access release notifications.', 'ok');
         form.reset();
       } else if (r.status === 429) say('Too many attempts. Try later.', 'warn');
       else if (r.status === 400) say('Invalid email. Check and try again.', 'warn');
-      else say('Waitlist opens soon. Please try later.', 'warn');
+      else say('Waitlist notifications unlock on build launch.', 'warn');
     } catch {
-      say('Waitlist opens soon. Please try later.', 'warn');
+      say('Waitlist notifications unlock on build launch.', 'warn');
     } finally {
       busy = false;
       sync();
@@ -138,7 +81,7 @@ fetch('releases.json', { cache: 'no-store' })
   });
 })();
 
-/* ---------- Visual layer (MYRAA Holo). ---------- */
+/* ---------- Core helpers ---------- */
 const mm = (q) => (window.matchMedia ? window.matchMedia(q) : { matches: false });
 const reduceMQ = mm('(prefers-reduced-motion: reduce)');
 const fineMQ = mm('(hover: hover) and (pointer: fine)');
@@ -156,89 +99,178 @@ function isLightTheme() {
   return document.documentElement.dataset.theme === 'clean-light';
 }
 
-/* ---------- MYRAA Air gesture mode cycle ---------- */
-(() => {
-  const demo = document.getElementById('air-demo');
-  if (!demo) return;
-  const pills = [...demo.querySelectorAll('.air-pill')];
-  if (!pills.length) return;
-  let timer = 0;
-  let idx = 0;
-  let stoppedByUser = false;
-  const activate = (n) => {
-    idx = (n + pills.length) % pills.length;
-    pills.forEach((p, i) => {
-      const on = i === idx;
-      p.classList.toggle('is-on', on);
-      p.setAttribute('aria-pressed', String(on));
-    });
-  };
-  const stop = () => {
-    if (timer) { clearInterval(timer); timer = 0; }
-  };
-  const start = () => {
-    if (timer || stoppedByUser || isCalm()) return;
-    timer = setInterval(() => {
-      if (!document.hidden && !isCalm()) activate(idx + 1);
-    }, 2400);
-  };
-  const sync = () => {
-    if (isCalm()) stop();
-    else start();
-  };
-  pills.forEach((p, i) => {
-    p.setAttribute('aria-pressed', String(i === 0));
-    p.addEventListener('click', () => {
-      stoppedByUser = true;
-      stop();
-      activate(i);
-    });
-  });
-  window.addEventListener('myraa:prefs', sync);
-  if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', sync);
-  start();
-})();
-
 const Tick = (() => {
   const fns = new Set();
   let raf = 0;
   const run = (now) => {
     raf = 0;
     for (const f of fns) {
-      try {
-        f(now);
-      } catch {
-        fns.delete(f);
-      }
+      try { f(now); } catch { fns.delete(f); }
     }
     if (fns.size) raf = requestAnimationFrame(run);
   };
   return {
-    add(f) {
-      fns.add(f);
-      if (!raf) raf = requestAnimationFrame(run);
-    },
-    del(f) {
-      fns.delete(f);
-    },
+    add(f) { fns.add(f); if (!raf) raf = requestAnimationFrame(run); },
+    del(f) { fns.delete(f); },
   };
 })();
 
+/* ---------- Interactive Bento demos: Air Gestures + AR Optics + 3D Smart Home Dome ---------- */
 (() => {
-  const ua = navigator.userAgent || '';
-  const os = /Android/i.test(ua) ? 'android' : /Windows/i.test(ua) ? 'windows' : null;
-  if (!os) return;
-  const card = document.querySelector('.platform[data-os="' + os + '"]');
-  if (!card) return;
-  card.classList.add('is-match');
-  const dev = card.querySelector('.device');
-  const b = document.createElement('span');
-  b.className = 'badge match';
-  b.textContent = 'This device';
-  if (dev) dev.after(b);
+  // 1. MYRAA Air gesture cycler
+  const demo = document.getElementById('air-demo');
+  const airReadout = document.getElementById('air-readout');
+  const AIR_INFO = {
+    pinch: 'Air Pinch · Instant left-click & file grab (0ms latency)',
+    scroll: 'V-Pose · Smooth natural two-finger vertical scroll',
+    swipe: 'Horizon Swipe · Live audio gain & media scrub',
+    draw: 'Air Draw · Spatial vector strokes to Drawing Board',
+  };
+  if (demo) {
+    const pills = [...demo.querySelectorAll('.air-pill')];
+    let timer = 0, idx = 0, stoppedByUser = false;
+    const activate = (n) => {
+      idx = (n + pills.length) % pills.length;
+      pills.forEach((p, i) => {
+        const on = i === idx;
+        p.classList.toggle('is-on', on);
+        p.setAttribute('aria-pressed', String(on));
+        if (on && airReadout) {
+          const g = p.getAttribute('data-gesture') || 'pinch';
+          airReadout.textContent = AIR_INFO[g] || AIR_INFO.pinch;
+        }
+      });
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = 0; } };
+    const start = () => {
+      if (timer || stoppedByUser || isCalm() || !pills.length) return;
+      timer = setInterval(() => {
+        if (!document.hidden && !isCalm()) activate(idx + 1);
+      }, 2500);
+    };
+    pills.forEach((p, i) => {
+      p.setAttribute('aria-pressed', String(i === 0));
+      p.addEventListener('click', () => {
+        stoppedByUser = true;
+        stop();
+        activate(i);
+      });
+    });
+    window.addEventListener('myraa:prefs', () => { if (isCalm()) stop(); else start(); });
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', () => { if (isCalm()) stop(); else start(); });
+    start();
+  }
+
+  // 2. Smart Glasses Live AR Optics interactive prototype
+  const arDemo = document.getElementById('ar-demo');
+  const arBtn = document.getElementById('ar-pay-btn');
+  const arStatus = document.getElementById('ar-status');
+  if (arDemo && arBtn && arStatus) {
+    let paid = false;
+    const syncAR = () => {
+      arDemo.classList.toggle('is-paid', paid);
+      arBtn.setAttribute('aria-pressed', String(paid));
+      arBtn.textContent = paid ? 'Reset AR Scan' : 'Say “Confirm Pay”';
+      arStatus.textContent = paid ? 'PAID ₹120 ✓ · Safe Pool Active · Main Vault Isolated' : 'CAFE RECEIPT #409 · ₹120 · Voice Wait';
+    };
+    arBtn.addEventListener('click', () => {
+      paid = !paid;
+      syncAR();
+    });
+    syncAR();
+  }
+
+  // 3. Smart Home 3D Volumetric Architectural Dome Canvas
+  const homeCanvas = document.getElementById('home-3d-canvas');
+  const homeToggle = document.getElementById('demo-light');
+  if (homeCanvas && homeCanvas.getContext) {
+    const ctx = homeCanvas.getContext('2d', { alpha: true });
+    let w = 1, h = 1, dpr = 1, visible = true, last = 0;
+    const t0 = performance.now();
+
+    function resizeHome() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = Math.max(1, homeCanvas.clientWidth || 120);
+      h = Math.max(1, homeCanvas.clientHeight || 88);
+      homeCanvas.width = Math.round(w * dpr);
+      homeCanvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawHome(performance.now());
+    }
+
+    function drawHome(now) {
+      const on = Boolean(homeToggle && homeToggle.checked);
+      const t = isCalm() ? 1.2 : (now - t0) / 1000;
+      const mint = readRgbTriplet('--h-mint-rgb', [62, 230, 196]).join(',');
+      const cyan = readRgbTriplet('--h-cyan-rgb', [124, 219, 255]).join(',');
+      const cx = w / 2, cy = h * 0.62;
+      const rx = Math.min(w * 0.4, 52), ry = Math.min(h * 0.42, 34);
+      ctx.clearRect(0, 0, w, h);
+
+      // Ambient glow when active
+      if (on) {
+        const g = ctx.createRadialGradient(cx, cy - 10, 2, cx, cy - 10, rx * 1.35);
+        g.addColorStop(0, 'rgba(255, 214, 128, 0.55)');
+        g.addColorStop(0.55, `rgba(${mint}, 0.18)`);
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy - 10, rx * 1.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3D wireframe dome ribs
+      for (let i = 0; i < 4; i++) {
+        const yaw = t * 0.45 + (i * Math.PI) / 4;
+        ctx.strokeStyle = on ? `rgba(255, 212, 122, 0.72)` : `rgba(${cyan}, 0.36)`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        for (let a = -Math.PI; a <= 0.12; a += 0.2) {
+          const x3 = Math.cos(a) * rx;
+          const y3 = Math.sin(a) * ry;
+          const px = cx + x3 * Math.cos(yaw);
+          const py = cy + y3 + Math.sin(yaw) * x3 * 0.22;
+          if (a === -Math.PI) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
+      // Base orbital ellipse
+      ctx.strokeStyle = on ? `rgba(${mint}, 0.82)` : `rgba(${cyan}, 0.35)`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, rx * 0.24, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Core node
+      ctx.fillStyle = on ? '#ffd27e' : `rgba(${cyan}, 0.65)`;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 8, on ? 7 : 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function loop(now) {
+      if (now - last >= 20) {
+        last = now;
+        drawHome(now);
+      }
+    }
+    const run = () => {
+      if (visible && !document.hidden && !isCalm()) Tick.add(loop);
+      else Tick.del(loop);
+    };
+    homeToggle?.addEventListener('change', () => drawHome(performance.now()));
+    window.addEventListener('myraa:theme', () => drawHome(performance.now()));
+    window.addEventListener('myraa:prefs', () => { run(); drawHome(performance.now()); });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(homeCanvas);
+    window.addEventListener('resize', resizeHome, { passive: true });
+    resizeHome();
+    run();
+  }
 })();
 
-/* ---------- Hero starfield + theme-aware constellation ---------- */
+/* ---------- Hero Starfield ---------- */
 (() => {
   const canvas = document.getElementById('starfield');
   if (!canvas || !canvas.getContext) return;
@@ -246,34 +278,22 @@ const Tick = (() => {
   if (!ctx) return;
   const stage = document.querySelector('.orb-stage');
   const orb = document.getElementById('orb');
-  let w = 0,
-    h = 0,
-    dpr = 1,
-    stars = [],
-    dust = [],
-    visible = true,
-    last = 0,
-    t0 = performance.now(),
-    cx = 0,
-    cy = 0,
-    wide = true,
-    light = false,
-    palette = ['255,255,255', '62,230,196', '124,219,255', '139,140,255'],
-    dustRgb = '255,255,255';
+  let w = 0, h = 0, dpr = 1, stars = [], dust = [], visible = true, last = 0, t0 = performance.now();
+  let cx = 0, cy = 0, wide = true, light = false;
+  let palette = ['255,255,255', '62,230,196', '124,219,255', '158,160,255'];
+  let dustRgb = '255,255,255';
   const rand = (a, b) => a + Math.random() * (b - a);
 
   function refreshPalette() {
     light = isLightTheme();
     const a = readRgbTriplet('--h-mint-rgb', [62, 230, 196]);
     const b = readRgbTriplet('--h-cyan-rgb', [124, 219, 255]);
-    const c = readRgbTriplet('--h-iris-rgb', [139, 140, 255]);
+    const c = readRgbTriplet('--h-iris-rgb', [158, 160, 255]);
     dustRgb = light ? '12,23,38' : '255,255,255';
     palette = light
       ? [a.join(','), b.join(','), c.join(','), '100,116,139']
       : ['255,255,255', a.join(','), b.join(','), c.join(',')];
-    for (let i = 0; i < stars.length; i++) {
-      stars[i].c = palette[i % palette.length];
-    }
+    for (let i = 0; i < stars.length; i++) stars[i].c = palette[i % palette.length];
   }
   function build() {
     const n = Math.min(340, Math.round((w * h) / 2900));
@@ -283,7 +303,7 @@ const Tick = (() => {
       const arm = i % 3;
       const r = Math.pow(Math.random(), 0.72);
       const spread = rand(-0.35, 0.35) * (1 - r * 0.5);
-      stars.push({ r, a: arm * ((2 * Math.PI) / 3) + r * 4.2 + spread, s: rand(0.7, 1.7), c: palette[i % palette.length], tw: rand(0, 6.28), tws: rand(0.6, 1.8), base: rand(0.35, 0.9) });
+      stars.push({ r, a: arm * ((2 * Math.PI) / 3) + r * 4.2 + spread, s: rand(0.7, 1.75), c: palette[i % palette.length], tw: rand(0, 6.28), tws: rand(0.6, 1.8), base: rand(0.35, 0.9) });
     }
     for (let i = 0; i < Math.round(n * 0.38); i++) {
       dust.push({ x: Math.random(), y: Math.random(), s: rand(0.5, 1.2), tw: rand(0, 6.28), tws: rand(0.3, 1.2), base: rand(0.14, 0.48) });
@@ -335,15 +355,9 @@ const Tick = (() => {
     }
   }
   function loop(now) {
-    if (now - last >= 16) {
-      last = now;
-      draw(now);
-    }
+    if (now - last >= 16) { last = now; draw(now); }
   }
-  const run = () => {
-    if (visible && !document.hidden && !isCalm()) Tick.add(loop);
-    else Tick.del(loop);
-  };
+  const run = () => { if (visible && !document.hidden && !isCalm()) Tick.add(loop); else Tick.del(loop); };
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
   document.addEventListener('visibilitychange', run);
@@ -357,45 +371,56 @@ const Tick = (() => {
   run();
 })();
 
-/* ---------- WebGL holographic sphere (theme-reactive) ---------- */
+/* ---------- WebGL 3D Dual-Core Holographic Sphere ---------- */
 (() => {
   const cv = document.getElementById('orb-gl');
   const orb = document.getElementById('orb');
+  const stage = document.querySelector('.orb-stage');
+  const hudCore = document.querySelector('#hud-core-chip span:last-child');
+  const btnNormal = document.getElementById('core-mode-normal');
+  const btnPrivate = document.getElementById('core-mode-private');
   if (!cv || !orb) return;
+
   let gl = null;
   try {
     gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   } catch {}
-  if (!gl) {
-    cv.remove();
-    return;
-  }
+  if (!gl) { cv.remove(); return; }
+
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision mediump float;
-uniform vec2 uRes;uniform float uTime;uniform float uEnergy;uniform float uLight;
+uniform vec2 uRes;uniform float uTime;uniform float uEnergy;uniform float uLight;uniform float uPrivate;
 uniform vec3 uColA;uniform vec3 uColB;uniform vec3 uColC;uniform vec3 uColD;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-vec3 holo(float t){t=fract(t)*3.;return t<1.?mix(uColA,uColB,t):t<2.?mix(uColB,uColC,t-1.):mix(uColC,uColD,t-2.);}
+vec3 holo(float t){
+ t=fract(t)*3.;
+ vec3 cA=mix(uColA,vec3(.96,.42,.70),uPrivate);
+ vec3 cB=mix(uColB,vec3(.98,.72,.28),uPrivate);
+ vec3 cC=mix(uColC,vec3(.88,.34,.58),uPrivate);
+ vec3 cD=mix(uColD,vec3(1.0,.82,.52),uPrivate);
+ return t<1.?mix(cA,cB,t):t<2.?mix(cB,cC,t-1.):mix(cC,cD,t-2.);
+}
 void main(){
  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y)*2.78;
  float r=length(uv);if(r>1.38){gl_FragColor=vec4(0.);return;}
  float z=sqrt(max(0.,1.-r*r));vec3 n=normalize(vec3(uv,z+1e-4));
- float fres=pow(1.-z,2.2);
- float flow=noise(n.xy*1.5+uTime*.08)+.5*noise(n.yx*3.-uTime*.13);
- float bands=.5+.5*sin((flow*3.+z*6.-uTime*.6)*3.14159);
+ float fres=pow(1.-z,2.1);
+ float flow=noise(n.xy*1.6+uTime*(.08+.06*uPrivate))+.5*noise(n.yx*3.2-uTime*.14);
+ float bands=.5+.5*sin((flow*3.2+z*6.5-uTime*.72)*3.14159);
  float lit=.55+.45*max(0.,dot(n,normalize(vec3(-.35,.45,.8))));
- vec3 col=holo(flow*.32+fres*.7+uv.y*.12+uTime*.03)*(.24+.76*z)*lit;
- col=mix(col,holo(flow+.35+uTime*.05),bands*.18*z);
- col+=holo(fres+uTime*.05)*fres*mix(1.25,.85,uLight);
+ vec3 col=holo(flow*.34+fres*.72+uv.y*.12+uTime*.035)*(.24+.76*z)*lit;
+ col=mix(col,holo(flow+.35+uTime*.06),bands*.22*z);
+ col+=holo(fres+uTime*.05)*fres*mix(1.28,.85,uLight);
  col+=pow(max(0.,dot(n,normalize(vec3(-.4,.5,.75)))),24.)*mix(.9,.65,uLight);
- col+=mix(vec3(.6,1.,.95),vec3(1.,1.,1.),uLight)*pow(z,6.)*.22;
- col*=(.975+.025*sin(gl_FragCoord.y*1.2+uTime*3.))*(1.+uEnergy*.35*sin(uTime*6.+r*10.));
+ col+=mix(vec3(.6,1.,.95),vec3(1.,1.,1.),uLight)*pow(z,6.)*.24;
+ col*=(.975+.025*sin(gl_FragCoord.y*1.2+uTime*3.))*(1.+uEnergy*.42*sin(uTime*7.+r*10.));
  float a=smoothstep(1.01,.985,r);float hl=smoothstep(1.38,1.,r)*(1.-a);hl*=hl;
- vec3 hc=holo(atan(uv.y,uv.x)*.159+uTime*.04)*hl*mix(.45+.4*uEnergy,.22+.2*uEnergy,uLight);
- gl_FragColor=vec4(col*a+hc,a+hl*mix(.35,.22,uLight));
+ vec3 hc=holo(atan(uv.y,uv.x)*.159+uTime*.04)*hl*mix(.46+.44*uEnergy,.22+.2*uEnergy,uLight);
+ gl_FragColor=vec4(col*a+hc,a+hl*mix(.36,.22,uLight));
 }`;
+
   const sh = (type, src) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
@@ -421,6 +446,7 @@ void main(){
   const uTime = gl.getUniformLocation(pr, 'uTime');
   const uEnergy = gl.getUniformLocation(pr, 'uEnergy');
   const uLight = gl.getUniformLocation(pr, 'uLight');
+  const uPrivate = gl.getUniformLocation(pr, 'uPrivate');
   const uColA = gl.getUniformLocation(pr, 'uColA');
   const uColB = gl.getUniformLocation(pr, 'uColB');
   const uColC = gl.getUniformLocation(pr, 'uColC');
@@ -431,7 +457,7 @@ void main(){
     const norm = (arr) => arr.map((v) => v / 255);
     const a = norm(readRgbTriplet('--h-mint-rgb', [62, 230, 196]));
     const b = norm(readRgbTriplet('--h-cyan-rgb', [124, 219, 255]));
-    const c = norm(readRgbTriplet('--h-iris-rgb', [139, 140, 255]));
+    const c = norm(readRgbTriplet('--h-iris-rgb', [158, 160, 255]));
     const d = norm(readRgbTriplet('--h-violet-rgb', [180, 140, 255]));
     gl.uniform3f(uColA, a[0], a[1], a[2]);
     gl.uniform3f(uColB, b[0], b[1], b[2]);
@@ -440,8 +466,26 @@ void main(){
     gl.uniform1f(uLight, isLightTheme() ? 1 : 0);
   }
 
-  let visible = true, energy = 0, target = 0, ready = false, dead = false, last = 0;
+  let visible = true, energy = 0, hoverTarget = 0, privVal = 0, targetPriv = 0, ready = false, dead = false, last = 0, voicePlaying = false;
   const t0 = performance.now();
+
+  function setCoreMode(isPrivate) {
+    targetPriv = isPrivate ? 1 : 0;
+    if (btnNormal && btnPrivate) {
+      btnNormal.classList.toggle('is-on', !isPrivate);
+      btnNormal.setAttribute('aria-selected', String(!isPrivate));
+      btnPrivate.classList.toggle('is-on', isPrivate);
+      btnPrivate.setAttribute('aria-selected', String(isPrivate));
+    }
+    if (stage) stage.classList.toggle('is-private-core', isPrivate);
+    if (hudCore) hudCore.textContent = isPrivate ? '18+ PRIVATE VAULT' : 'NORMAL CORE · READY';
+    if (isCalm()) frame(performance.now());
+  }
+
+  btnNormal?.addEventListener('click', () => setCoreMode(false));
+  btnPrivate?.addEventListener('click', () => setCoreMode(true));
+  window.addEventListener('myraa:set-core', (ev) => setCoreMode(Boolean(ev.detail && ev.detail.private)));
+
   function size() {
     const dpr = Math.min(1.75, window.devicePixelRatio || 1);
     const px = Math.round(Math.max(1, orb.clientWidth) * dpr);
@@ -452,9 +496,13 @@ void main(){
   function frame(now) {
     if (dead) return;
     const t = isCalm() ? 3 : ((now - t0) / 1000) % 1000;
-    energy += (target - energy) * 0.06;
+    const audioEnergy = voicePlaying && window.MYRAA_AUDIO ? window.MYRAA_AUDIO.getEnergy() : 0;
+    const targetE = Math.max(hoverTarget, audioEnergy);
+    energy += (targetE - energy) * 0.12;
+    privVal += (targetPriv - privVal) * (isCalm() ? 1 : 0.08);
     gl.uniform1f(uTime, t);
     gl.uniform1f(uEnergy, energy);
+    gl.uniform1f(uPrivate, privVal);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!ready) { ready = true; orb.classList.add('gl-on'); }
@@ -468,17 +516,14 @@ void main(){
   window.addEventListener('myraa:prefs', () => { run(); frame(performance.now()); });
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; run(); }).observe(orb);
   if (reduceMQ.addEventListener) reduceMQ.addEventListener('change', () => { run(); frame(performance.now()); });
-  let voiceBoost = 0;
+
   const cta = document.querySelector('.hero-actions .button');
   if (cta) {
-    const on = () => { target = 1; };
-    const off = () => { target = voiceBoost; };
-    cta.addEventListener('pointerenter', on);
-    cta.addEventListener('pointerleave', off);
+    cta.addEventListener('pointerenter', () => { hoverTarget = 0.85; });
+    cta.addEventListener('pointerleave', () => { hoverTarget = 0; });
   }
   window.addEventListener('myraa:voice', (e) => {
-    voiceBoost = e.detail && e.detail.playing ? (e.detail.phase === 'myraa' ? 1 : 0.78) : 0;
-    target = voiceBoost;
+    voicePlaying = Boolean(e.detail && e.detail.playing);
   });
   syncThemeColors();
   size();
@@ -539,7 +584,7 @@ void main(){
 
   if ('IntersectionObserver' in window) {
     const sections = [...document.querySelectorAll('main > .section')];
-    const groups = sections.map((s) => [...s.querySelectorAll(':scope > .section-head > *, :scope > .grid > *, :scope > .faq > *, :scope > .standalone-panel')]);
+    const groups = sections.map((s) => [...s.querySelectorAll(':scope > .section-head > *, :scope > .grid > *, :scope > .faq > *, :scope > .standalone-panel, :scope > .early-access-strip')]);
     const revealAll = () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
     const vh = window.innerHeight || 800;
     if (!isCalm()) {
@@ -548,7 +593,7 @@ void main(){
           if (!e.isIntersecting) continue;
           io.unobserve(e.target);
           (groups[sections.indexOf(e.target)] || []).forEach((el, i) => {
-            el.style.setProperty('--rvd', Math.min(i, 6) * 50 + 'ms');
+            el.style.setProperty('--rvd', Math.min(i, 6) * 45 + 'ms');
             el.classList.add('in');
           });
         }
@@ -568,12 +613,11 @@ void main(){
         const h = window.innerHeight || 800;
         for (const s of sections) {
           if (s.getBoundingClientRect().top < h * 0.98) {
-            groups[sections.indexOf(s)].forEach((el) => el.classList.add('in'));
+            (groups[sections.indexOf(s)] || []).forEach((el) => el.classList.add('in'));
           }
         }
       };
       window.addEventListener('scroll', () => { if (!st) st = setTimeout(checkScroll, 180); }, { passive: true });
-      // Safety net: guarantee no section remains permanently hidden after rapid jumps
       setTimeout(revealAll, 4500);
     }
 
